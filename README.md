@@ -1,8 +1,4 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
-
-## Getting Started
-
-First, run the development server:
+# Game Shop
 
 ```bash
 npm run dev
@@ -14,23 +10,67 @@ pnpm dev
 bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Commit rules
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+-   [Docs](https://docs.rs.school/#/en/git-convention)
 
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
+## Naming Convention
 
-## Learn More
+```javascript
+// Pages
+export default function HomePage() {
+    return <></>;
+}
 
-To learn more about Next.js, take a look at the following resources:
+// Components
+export function HomePage() {
+    return <></>;
+}
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+// Props type
+interface HomePageProps {
+    children: ReactNode;
+}
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
+export function HomePage({ children }: HomePageProps) {
+    return <></>;
+}
 
-## Deploy on Vercel
+// Types name
+interface IButton {
+    variant: "primary" | "secondary";
+}
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+type TButton = {
+    variant: "primary" | "secondary",
+};
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+## Folder struction
+
+```
+Button
+│   index.tsx
+│   styles.scss
+│   types.ts
+
+```
+
+## Styles rules
+
+```css
+// Only (padding | margin) left and right
+padding-inline: 16px;
+margin-inline: 16px;
+
+// Only (padding | margin) top and bottom
+padding-block: 16px;
+margin-block: 16px;
+
+// Mixins list
+@include flex($alignItem: center, $justifyContent: center);
+
+@include adaptive-value($property, $startSize, $minSize);
+
+@include media($width);
+```
