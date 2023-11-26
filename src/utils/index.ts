@@ -1,1 +1,1 @@
-export { IMAGE_BREAKPOINTS } from "./constants";
+export { IMAGE_BREAKPOINTS, FETCH_AMOUNT } from "./constants";
