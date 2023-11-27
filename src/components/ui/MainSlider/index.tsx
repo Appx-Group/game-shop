@@ -13,7 +13,7 @@ import type { MainSliderProps } from "./types";
 
 export function MainSlider({ banners }: MainSliderProps) {
     return (
-        <div className="container">
+        <div className="container slider-container">
             <Swiper
                 loop
                 centeredSlides
