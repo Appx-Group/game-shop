@@ -13,7 +13,7 @@ import type { MainSliderProps } from "./types";
 
 export function MainSlider({ banners }: MainSliderProps) {
     return (
-        <div className="container">
+        <div className="container slider-container" style={{ marginBlock: 54 }}>
             <Swiper
                 loop
                 centeredSlides
@@ -52,7 +52,7 @@ export function MainSlider({ banners }: MainSliderProps) {
                                     />
                                 ))}
 
-                                <Image
+                                <img
                                     priority
                                     src={imgUrl}
                                     width={1240}
