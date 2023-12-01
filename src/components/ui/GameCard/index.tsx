@@ -11,7 +11,7 @@ export function GameCard({ game }: GameCardProps) {
     return (
         <Link href={`/games/${slug}`} className="game-card">
             <div className="game-card__img">
-                <img src={imgUrl} width={232} height={310} alt={name} />
+                <Image src={imgUrl} width={232} height={310} alt={name} />
             </div>
 
             <div className="game-card__content">

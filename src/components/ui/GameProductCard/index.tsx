@@ -13,7 +13,7 @@ export function GameProductCard({ product, parentSlug }: GameProductCardProps) {
     return (
         <div className="game-product-card">
             <div className="game-product-card__img">
-                <img fill src={imgUrl} alt={name} />
+                <Image fill src={imgUrl} alt={name} />
             </div>
 
             <div className="game-product-card__content">
