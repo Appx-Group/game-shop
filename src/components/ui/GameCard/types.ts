@@ -5,10 +5,16 @@ type TGame = {
     description: string;
     imgUrl: string;
     bannerImgUrl: string;
+    products: IProduct[];
 };
+
+interface IProduct extends TGame {
+    price: number;
+    relatedProducts?: IProduct[];
+}
 
 interface GameCardProps {
     game: TGame;
 }
 
-export type { TGame, GameCardProps };
+export type { TGame, IProduct, GameCardProps };
