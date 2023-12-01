@@ -1,0 +1,12 @@
+@import '@/styles/global/mixins';
+
+.game-products__list {
+  width: 100%;
+  display: grid;
+  grid-template-rows: auto;
+  gap: 16px;
+
+  @include media(1025) {
+    gap: 12px;
+  }
+}
