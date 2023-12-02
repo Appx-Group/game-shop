@@ -1,8 +1,26 @@
+@import '@/styles/global/varibles';
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
     -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+    height: 100%;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    color: $white;
+    background-color: $black;
+
+    & > main {
+        flex: 1 1 auto;
+    }
 }
 
 ul li {
