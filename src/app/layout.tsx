@@ -1,11 +1,14 @@
 import "@/styles/main.scss";
 
-import { Inter } from "next/font/google";
+import { Roboto } from "next/font/google";
 import { Footer } from "@/components/layout";
 
 import type { Metadata } from "next";
 
-const inter = Inter({ subsets: ["latin"] });
+const roboto = Roboto({
+    subsets: ["latin"],
+    weight: ["300", "400", "500", "700"],
+});
 
 export const metadata: Metadata = {
     title: "Game shop",
@@ -19,7 +22,7 @@ export default function RootLayout({
 }) {
     return (
         <html lang="en">
-            <body className={inter.className}>
+            <body className={roboto.className}>
                 {children}
                 <Footer />
             </body>
