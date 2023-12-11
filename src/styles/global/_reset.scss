@@ -1,8 +1,39 @@
+@import '@/styles/global/mixins', '@/styles/global/varibles';
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
     -webkit-tap-highlight-color: transparent;
+
+    &::-webkit-scrollbar {
+        width: 10px;
+        border-radius: 8px;
+        background-color: $gray-light;
+    }
+
+    &::-webkit-scrollbar-thumb {
+        border-radius: 8px;
+        background-color: $black-light;
+    }
+}
+
+html,
+body {
+    height: 100%;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    color: $white;
+    background-color: $black;
+    scroll-behavior: smooth;
+    cursor: crosshair;
+
+    & > main {
+        flex: 1 1 auto;
+    }
 }
 
 ul li {
