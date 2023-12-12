@@ -2,27 +2,51 @@
 import "./styles.scss";
 
 import Link from "next/link";
+import { useState } from "react";
 import { formatCurrency } from "@/utils";
+import { useForm } from "react-hook-form";
 import { Button, Icon } from "@/components/ui";
-import { useForm, SubmitHandler } from "react-hook-form";
 import { Checkbox, Form, InputGroup } from "@/components/form";
 
 type Props = {
     first_name: string;
     last_name: string;
     email: string;
-    password: string;
     phone_number: string;
-    wallet: string;
     sms_notification: string;
     email_notification: string;
 };
 
 export default function UserProfile() {
-    const { handleSubmit, register } = useForm<SubmitHandler<Props>>();
+    const { handleSubmit, register } = useForm<Props>();
+    const [maskedValue, setMaskedValue] = useState<string>("");
 
-    function onSubmit(event: SubmitHandler<Props>) {
+    function onSubmit(event: Props) {
         console.log(event);
+    }
+
+    function handleMaskedValue(e: string) {
+        const values = e
+            .split("")
+            .filter((x) => !isNaN(Number(x)) && x !== " ");
+
+        console.log(values);
+
+        console.log(
+            `+(${values[0] ?? "_"}${values[1] ?? "_"}${
+                values[2] ?? "_"
+            }) ${values.slice(3, 5)} ${values.slice(5, 8)}-${values.slice(
+                8,
+                10
+            )}-${values.slice(10)}`
+        );
+
+        setMaskedValue(
+            `+(${values.slice(0, 3)}) ${values.slice(3, 5)} ${values.slice(
+                5,
+                8
+            )}-${values.slice(8, 10)}-${values.slice(10)}`
+        );
     }
 
     return (
@@ -43,91 +67,50 @@ export default function UserProfile() {
                         <InputGroup
                             id="first-name"
                             label="First Name"
-                            value="Sadulla"
-                            disabled
+                            defaultValue="Sadulla"
                             register={register("first_name")}
-                            prefixAction={
-                                <button
-                                    type="button"
-                                    className="prefix-action-btn"
-                                >
-                                    <Icon.edit />
-                                </button>
-                            }
                         />
                         <InputGroup
                             id="last-name"
                             label="Last Name"
-                            value="_________"
-                            disabled
+                            defaultValue="_________"
                             register={register("last_name")}
-                            prefixAction={
-                                <button
-                                    type="button"
-                                    className="prefix-action-btn add-btn"
-                                >
-                                    +
-                                </button>
-                            }
                         />
                         <InputGroup
                             id="email"
                             label="Email"
-                            value="alisherov@gmail.com"
-                            disabled
+                            defaultValue="alisherov@gmail.com"
                             register={register("email")}
-                            prefixAction={
-                                <button
-                                    type="button"
-                                    className="prefix-action-btn"
-                                >
-                                    <Icon.edit />
-                                </button>
-                            }
                         />
                         <InputGroup
+                            disabled
                             id="password"
                             label="Password"
-                            value={"Alisherov_044".replaceAll(/./g, "*")}
-                            disabled
-                            register={register("password")}
+                            type="password"
+                            defaultValue={"Alisherov_044".replaceAll(/./g, "*")}
                             prefixAction={
-                                <button
-                                    type="button"
-                                    className="prefix-action-btn"
-                                >
-                                    <Icon.edit />
-                                </button>
+                                <Button variant="none" className="prefix">
+                                    reset
+                                </Button>
                             }
                         />
                         <InputGroup
                             id="phone-number"
                             label="Phone Number"
-                            value="+(__) __ ___-__-__"
-                            disabled
+                            type="tel"
+                            value={maskedValue}
+                            onChange={(e) => handleMaskedValue(e.target.value)}
                             register={register("phone_number")}
-                            prefixAction={
-                                <button
-                                    type="button"
-                                    className="prefix-action-btn add-btn"
-                                >
-                                    +
-                                </button>
-                            }
                         />
                         <InputGroup
+                            disabled
                             id="wallet"
                             label="Wallet"
-                            value={formatCurrency(15)}
-                            disabled
-                            register={register("wallet")}
+                            defaultValue={formatCurrency(15)}
                             prefixAction={
-                                <button
-                                    type="button"
-                                    className="prefix-action-btn add-btn"
-                                >
-                                    +
-                                </button>
+                                <Button variant="none" className="prefix">
+                                    add
+                                </Button>
                             }
                         />
                     </div>
@@ -136,12 +119,12 @@ export default function UserProfile() {
                         <Checkbox
                             id="sms-notification"
                             label="I want to receive SMS notifications."
-                            register={register("sms-notification")}
+                            register={register("sms_notification")}
                         />
                         <Checkbox
                             id="email-notification"
                             label="I want to receive emails about Game-Shop updates and news."
-                            register={register("email-notification")}
+                            register={register("email_notification")}
                         />
                     </div>
 

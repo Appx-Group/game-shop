@@ -1,15 +1,15 @@
-@import '@/styles/global/mixins';
+@import "@/styles/global/mixins";
 
 .cart-games__list {
-  @include flex(flex-start, flex-start);
-  flex-direction: column;
-  gap: 15px;
-  width: 100%;
-  flex-grow: 1;
-  overflow-y: scroll;
-  padding-inline: 20px;
+    @include flex(flex-start, flex-start);
+    flex-direction: column;
+    gap: 15px;
+    width: 100%;
+    flex-grow: 1;
+    overflow-y: scroll;
+    padding-inline: 20px;
 
-  @include media(450) {
-    padding-inline: 10px;
-  }
+    @include media(450) {
+        padding-inline: 10px;
+    }
 }

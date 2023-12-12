@@ -1,4 +1,4 @@
-@import '@/styles/global/mixins', '@/styles/global/varibles';
+@import "@/styles/global/mixins", "@/styles/global/varibles";
 
 * {
     margin: 0;
@@ -14,7 +14,11 @@
 
     &::-webkit-scrollbar-thumb {
         border-radius: 8px;
-        background-color: $black-light;
+        background-color: rgba($color: $black-secondary, $alpha: 0.7);
+
+        &:hover {
+            background-color: $black-secondary;
+        }
     }
 }
 
@@ -62,9 +66,14 @@ a {
     color: inherit;
 }
 
-button {
+button,
+input,
+textarea {
     outline: none;
     border: none;
+}
+
+button {
     cursor: pointer;
 }
 
