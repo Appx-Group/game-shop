@@ -36,6 +36,23 @@ body {
     }
 }
 
+body {
+    background: $black;
+    color: $white;
+}
+
+html {
+    &::-webkit-scrollbar {
+        width: 10px;
+        background-color: $black-light;
+    }
+
+    &::-webkit-scrollbar-thumb {
+        border-radius: 8px;
+        background-color: $black-light;
+    }
+}
+
 ul li {
     list-style: none;
 }
