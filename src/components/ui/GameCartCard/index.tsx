@@ -12,7 +12,7 @@ export function GameCartCard({ game, quantity }: GameCartCardProps) {
         <div className="game-cart-card">
             <div className="game-cart-card__content">
                 <div className="game-cart-card__img">
-                    <img fill src={imgUrl} alt={name} />
+                    <Image fill src={imgUrl} alt={name} />
                 </div>
 
                 <div className="game-cart-card__name">
