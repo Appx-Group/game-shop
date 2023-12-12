@@ -29,7 +29,7 @@ export function GameProductCard({ product, parentSlug }: GameProductCardProps) {
             </div>
 
             <button className="game-product-card__cart-btn">
-                <Icon.cartIcon />
+                <Icon.cart />
             </button>
         </div>
     );
