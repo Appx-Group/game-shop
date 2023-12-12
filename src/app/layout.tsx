@@ -1,9 +1,8 @@
-import "@/styles/main.scss";
-
 import { Roboto } from "next/font/google";
 import { Footer } from "@/components/layout";
-
 import type { Metadata } from "next";
+
+import "@/styles/main.scss";
 
 const roboto = Roboto({
     subsets: ["latin"],
