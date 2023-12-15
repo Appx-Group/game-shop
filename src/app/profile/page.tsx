@@ -2,51 +2,18 @@
 import "./styles.scss";
 
 import Link from "next/link";
-import { useState } from "react";
 import { formatCurrency } from "@/utils";
 import { useForm } from "react-hook-form";
 import { Button, Icon } from "@/components/ui";
 import { Checkbox, Form, InputGroup } from "@/components/form";
 
-type Props = {
-    first_name: string;
-    last_name: string;
-    email: string;
-    phone_number: string;
-    sms_notification: string;
-    email_notification: string;
-};
+import type { TProfileForm } from "./types";
 
 export default function UserProfile() {
-    const { handleSubmit, register } = useForm<Props>();
-    const [maskedValue, setMaskedValue] = useState<string>("");
+    const { handleSubmit, register } = useForm<TProfileForm>();
 
-    function onSubmit(event: Props) {
+    function onSubmit(event: TProfileForm) {
         console.log(event);
-    }
-
-    function handleMaskedValue(e: string) {
-        const values = e
-            .split("")
-            .filter((x) => !isNaN(Number(x)) && x !== " ");
-
-        console.log(values);
-
-        console.log(
-            `+(${values[0] ?? "_"}${values[1] ?? "_"}${
-                values[2] ?? "_"
-            }) ${values.slice(3, 5)} ${values.slice(5, 8)}-${values.slice(
-                8,
-                10
-            )}-${values.slice(10)}`
-        );
-
-        setMaskedValue(
-            `+(${values.slice(0, 3)}) ${values.slice(3, 5)} ${values.slice(
-                5,
-                8
-            )}-${values.slice(8, 10)}-${values.slice(10)}`
-        );
     }
 
     return (
@@ -73,7 +40,6 @@ export default function UserProfile() {
                         <InputGroup
                             id="last-name"
                             label="Last Name"
-                            defaultValue="_________"
                             register={register("last_name")}
                         />
                         <InputGroup
@@ -87,9 +53,9 @@ export default function UserProfile() {
                             id="password"
                             label="Password"
                             type="password"
-                            defaultValue={"Alisherov_044".replaceAll(/./g, "*")}
+                            defaultValue="Alisherov_044"
                             prefixAction={
-                                <Button variant="none" className="prefix">
+                                <Button type="button" variant="prefix">
                                     reset
                                 </Button>
                             }
@@ -98,8 +64,8 @@ export default function UserProfile() {
                             id="phone-number"
                             label="Phone Number"
                             type="tel"
-                            value={maskedValue}
-                            onChange={(e) => handleMaskedValue(e.target.value)}
+                            mask="+(999) 99 999-99-99"
+                            maskPlaceholder="+(___) __ ___-__-__"
                             register={register("phone_number")}
                         />
                         <InputGroup
@@ -108,7 +74,7 @@ export default function UserProfile() {
                             label="Wallet"
                             defaultValue={formatCurrency(15)}
                             prefixAction={
-                                <Button variant="none" className="prefix">
+                                <Button type="button" variant="prefix">
                                     add
                                 </Button>
                             }
