@@ -1,5 +1,5 @@
 import { Roboto } from "next/font/google";
-import { Footer } from "@/components/layout";
+import { Footer, Header } from "@/components/layout";
 import type { Metadata } from "next";
 
 import "@/styles/main.scss";
@@ -22,6 +22,7 @@ export default function RootLayout({
     return (
         <html lang="en">
             <body className={roboto.className}>
+                <Header />
                 {children}
                 <Footer />
             </body>

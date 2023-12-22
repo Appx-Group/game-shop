@@ -1,0 +1,32 @@
+@import "@/styles/global/varibles", "@/styles/global/mixins";
+
+.menu {
+    &__link {
+        font-size: 16px;
+        padding: 4px 16px;
+        border-radius: 8px;
+        transition: background-color 0.3s ease;
+
+        @include media(1024) {
+            padding-block: 12px;
+            background-color: $primary-color-30;
+            width: 100%;
+            display: block;
+            text-align: center;
+        }
+
+        &._active {
+            background-color: $primary-color-30;
+
+            @include media(1024) {
+                background-color: $primary-color-80;
+            }
+        }
+
+        @media (any-hover: hover) {
+            &:hover {
+                background-color: $primary-color-30;
+            }
+        }
+    }
+}

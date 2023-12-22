@@ -1,0 +1,25 @@
+@import "@/styles/global/varibles", "@/styles/global/mixins";
+
+.avatar {
+    &__btn {
+        @include flex();
+        flex-shrink: 0;
+        background-color: transparent;
+        padding: 6px;
+        border: none;
+        position: relative;
+
+        @media (any-hover: hover) {
+            &:hover {
+                svg {
+                    fill: $white-color-50;
+                }
+            }
+        }
+
+        svg {
+            fill: $white-color-30;
+            transition: fill 0.3s ease-in;
+        }
+    }
+}
