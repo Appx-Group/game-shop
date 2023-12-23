@@ -1,4 +1,5 @@
 "use client";
+"use client";
 
 import { useState } from "react";
 import Link from "next/link";
@@ -7,10 +8,12 @@ import { Icon } from "@/components/ui/index";
 import Menu from "./components/Menu";
 import Avatar from "./components/Avatar";
 import CartBtn from "./components/CartBtn";
+import { useCartContext } from "@/context";
 
 import "./styles.scss";
 
 export function Header() {
+    const { openCart } = useCartContext();
     const [openMenu, setOpenMenu] = useState(false);
 
     const closeMenu = () => {
@@ -27,7 +30,7 @@ export function Header() {
                 <div className={clsx("header__right", openMenu && "open")}>
                     <Menu closeMenu={closeMenu} />
                     <div className="header__tools">
-                        <CartBtn />
+                        <CartBtn onClick={openCart} />
                         <Avatar />
                     </div>
                 </div>
