@@ -1,17 +1,23 @@
-@import '@/styles/global/varibles.scss', '@/styles/global/mixins.scss';
+@import "@/styles/global/varibles.scss", "@/styles/global/mixins.scss";
 
 .button {
-  position: relative;
-  
-  &.fetch-more {
-    width: 100%;
-    max-width: 740px;
-    text-align: center;
-    padding-block: 18px;
-    border-radius: 8px;
-    font-size: 16px;
-    font-weight: 400;
-    color: $white;
-    background-color: $black-light;
-  }
+    position: relative;
+
+    &.primary {
+        padding: 10px 15px;
+        background-color: $black-light;
+        border-radius: 10px;
+    }
+
+    &.fetch-more {
+        width: 100%;
+        max-width: 740px;
+        text-align: center;
+        padding-block: 18px;
+        border-radius: 8px;
+        font-size: 16px;
+        font-weight: 400;
+        color: $white;
+        background-color: $black-light;
+    }
 }
