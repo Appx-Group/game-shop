@@ -1,4 +1,4 @@
-export const baseUrl = "https://partner-shop-api.main-gate.appx.uz/api";
+export const baseUrl = process.env.BASE_URL;
 
 // game
 export const gamesUrl = "games";
