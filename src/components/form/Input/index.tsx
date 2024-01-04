@@ -1,5 +1,7 @@
 import "./styles.scss";
 
+import clsx from "clsx";
+
 import type { InputProps } from "./types";
 
 export function Input({
@@ -12,7 +14,7 @@ export function Input({
     return (
         <input
             type={type}
-            className={`input ${variant} ${className}`}
+            className={clsx("input", variant, className)}
             {...register}
             {...rest}
         />

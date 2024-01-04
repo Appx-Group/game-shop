@@ -1,5 +1,4 @@
 "use client";
-"use client";
 
 import { useState } from "react";
 import Link from "next/link";
@@ -13,7 +12,9 @@ import { useCartContext } from "@/context";
 import "./styles.scss";
 
 export function Header() {
-    const { openCart } = useCartContext();
+    const {
+        methods: { openCart },
+    } = useCartContext();
     const [openMenu, setOpenMenu] = useState(false);
 
     const closeMenu = () => {
