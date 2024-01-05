@@ -5,3 +5,4 @@ export { GameCard } from "./GameCard";
 export { Section } from "./Section";
 export { GameProductCard } from "./GameProductCard";
 export { GameCartCard } from "./GameCartCard";
+export { Loading } from "./Loading";
