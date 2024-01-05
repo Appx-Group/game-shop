@@ -2,13 +2,12 @@
 
 .button {
     position: relative;
-    border-radius: 8px;
+    border-radius: 8px;  
 
     &.primary {
         padding: 12px 42px;
         color: $white;
         background-color: $black-light;
-    }
 
     &.fetch-more {
         width: 100%;
