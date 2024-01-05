@@ -11,7 +11,7 @@ export function Button({
     ...rest
 }: ButtonProps) {
     return (
-        <button className={clsx("button", variant, className)}>
+        <button className={clsx("button", variant, className)} {...rest}>
             {children}
         </button>
     );

@@ -1,0 +1,23 @@
+@import "@/styles/global/mixins", "@/styles/global/variables";
+
+.not-found {
+    position: relative;
+    min-height: 50vh;
+    padding-block: 40px;
+
+    .container {
+        @include flex();
+        height: 100%;
+        gap: 20px;
+        flex-direction: column;
+    }
+
+    &__title {
+        font-size: 36px;
+        text-align: center;
+
+        @include media(600) {
+            font-size: 24px;
+        }
+    }
+}
