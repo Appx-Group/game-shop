@@ -1,17 +1,17 @@
-@import '@/styles/global/varibles';
+@import "@/styles/global/variables";
 
 .input {
-  position: relative;
+    position: relative;
 
-  &.primary {
-    width: 100%;
-    max-width: 470px;
-    height: 40px;
-    font-size: 16px;
-    font-weight: 400;
-    border-radius: 8px;
-    color: $white;
-    padding: 5px 10px;
-    background-color: $black-light;
-  }
+    &.primary {
+        width: 100%;
+        max-width: 470px;
+        height: 40px;
+        font-size: 16px;
+        font-weight: 400;
+        border-radius: 8px;
+        color: $white;
+        padding: 5px 10px;
+        background-color: $black-light;
+    }
 }

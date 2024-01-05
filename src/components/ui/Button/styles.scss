@@ -2,21 +2,26 @@
 
 .button {
     position: relative;
+    border-radius: 8px;  
 
     &.primary {
-        padding: 10px 15px;
+        padding: 12px 42px;
+        color: $white;
         background-color: $black-light;
-        border-radius: 10px;
-    }
 
     &.fetch-more {
         width: 100%;
         max-width: 740px;
         text-align: center;
         padding-block: 18px;
-        border-radius: 8px;
         font-size: 16px;
         font-weight: 400;
+        color: $white;
+        background-color: $black-light;
+    }
+
+    &.prefix {
+        padding: 6px 12px;
         color: $white;
         background-color: $black-light;
     }

@@ -8,7 +8,10 @@ import { useCartContext } from "@/context";
 import { CartGamesList } from "@/components/list";
 
 export function Cart() {
-    const { isOpen, closeCart } = useCartContext();
+    const {
+        isOpen,
+        methods: { closeCart },
+    } = useCartContext();
     // mock-data
     const total = 33;
     const games: any[] = [];

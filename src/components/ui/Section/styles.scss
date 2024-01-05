@@ -1,35 +1,35 @@
-@import '@/styles/global/mixins.scss', '@/styles/global/varibles.scss';
+@import "@/styles/global/mixins.scss", "@/styles/global/variables.scss";
 
 .section {
-  position: relative;
+    position: relative;
 
-  .container {
-    @include flex(flex-start, flex-start);
-    flex-direction: column;
-  }
-
-  &__header {
-    @include flex(center, space-between);
-  }
-
-  &__title {
-    font-size: 28px;
-    font-weight: 400;
-    line-height: 36px;
-    color: $white;
-    margin-bottom: 20px;
-
-    @include media(500) {
-      font-size: 22px;
+    .container {
+        @include flex(flex-start, flex-start);
+        flex-direction: column;
     }
-  }
 
-  .button.fetch-more {
-    align-self: center;
-    margin-top: 64px;
-
-    @include media(500) {
-      margin-top: 45px;
+    &__header {
+        @include flex(center, space-between);
     }
-  }
+
+    &__title {
+        font-size: 28px;
+        font-weight: 400;
+        line-height: 36px;
+        color: $white;
+        margin-bottom: 20px;
+
+        @include media(500) {
+            font-size: 22px;
+        }
+    }
+
+    .button.fetch-more {
+        align-self: center;
+        margin-top: 64px;
+
+        @include media(500) {
+            margin-top: 45px;
+        }
+    }
 }

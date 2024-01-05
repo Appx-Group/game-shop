@@ -4,3 +4,5 @@ export const IMAGE_BREAKPOINTS = {
 };
 
 export const FETCH_AMOUNT = 20;
+
+export const CART_LOCAL_KEY = "cart";

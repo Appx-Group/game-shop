@@ -16,7 +16,7 @@ export function InputGroup({
                 <label htmlFor={id}>{label}</label>
                 {prefixAction ? prefixAction : null}
             </header>
-            <Input {...rest} id={id} />
+            <Input id={id} {...rest} />
         </div>
     );
 }
