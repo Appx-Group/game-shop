@@ -1,4 +1,4 @@
-@import "@/styles/global/mixins", "@/styles/global/varibles";
+@import "@/styles/global/mixins", "@/styles/global/variables";
 
 .custom-checkbox {
     @include flex(center, flex-start);

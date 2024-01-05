@@ -1,4 +1,26 @@
-@import "@/styles/global/mixins", "@/styles/global/varibles";
+@import "@/styles/global/mixins", "@/styles/global/variables";
+
+.cart-bg-dropdown {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 100vw;
+    height: 100vh;
+    opacity: 0;
+    transition: all 0.2s ease;
+    background-color: rgba($color: $black, $alpha: 0.5);
+    z-index: -1;
+
+    &.open {
+        opacity: 1;
+        z-index: 10;
+
+        .cart {
+            transform: translateX(0);
+            opacity: 1;
+        }
+    }
+}
 
 .cart {
     display: grid;
@@ -60,6 +82,13 @@
             background-color: $white;
             border: 1px solid $black-light;
         }
+    }
+
+    &__empty {
+        @include flex();
+        flex-direction: column;
+        color: $black;
+        flex-grow: 1;
     }
 
     &__content {

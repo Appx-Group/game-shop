@@ -1,4 +1,4 @@
-@import "@/styles/global/mixins", "@/styles/global/varibles";
+@import "@/styles/global/mixins", "@/styles/global/variables";
 
 .user-profile {
     position: relative;
@@ -74,5 +74,43 @@
 
     input {
         text-align: center;
+    }
+
+    &__data {
+        width: 100%;
+        display: grid;
+        column-gap: 15px;
+        row-gap: 25px;
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    &__notifications {
+        @include flex(flex-start, flex-start);
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .save-btn {
+        justify-self: flex-end;
+    }
+
+    .input-group:nth-child(even) {
+        justify-self: flex-end;
+    }
+
+    input {
+        text-align: center;
+    }
+
+    .prefix-action-btn {
+        @include flex();
+        width: 20px;
+        height: 20px;
+        background-color: transparent;
+    }
+
+    .add-btn {
+        font-size: 20px;
+        color: $green;
     }
 }

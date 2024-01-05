@@ -1,13 +1,25 @@
 import "./styles.scss";
 
+import clsx from "clsx";
+
 import type { SectionProps } from "./types";
 
 export function Section({ title, children, className }: SectionProps) {
     return (
-        <section className={`section ${className || ""}`}>
+        <section className={clsx("section", className)}>
             <div className="container">
-                <div className={`section__header ${className || ""}__header`}>
-                    <h4 className={`section__title ${className || ""}__title`}>
+                <div
+                    className={clsx(
+                        "section__header",
+                        className && `${className}__header`
+                    )}
+                >
+                    <h4
+                        className={clsx(
+                            "section__title",
+                            className && `${className}__title`
+                        )}
+                    >
                         {title}
                     </h4>
                 </div>

@@ -7,10 +7,14 @@ import { Icon } from "@/components/ui/index";
 import Menu from "./components/Menu";
 import Avatar from "./components/Avatar";
 import CartBtn from "./components/CartBtn";
+import { useCartContext } from "@/context";
 
 import "./styles.scss";
 
 export function Header() {
+    const {
+        methods: { openCart },
+    } = useCartContext();
     const [openMenu, setOpenMenu] = useState(false);
 
     const closeMenu = () => {
@@ -27,7 +31,7 @@ export function Header() {
                 <div className={clsx("header__right", openMenu && "open")}>
                     <Menu closeMenu={closeMenu} />
                     <div className="header__tools">
-                        <CartBtn />
+                        <CartBtn onClick={openCart} />
                         <Avatar />
                     </div>
                 </div>

@@ -1,6 +1,7 @@
 import "./styles.scss";
 
 import InputMask from "react-input-mask";
+import clsx from "clsx";
 
 import type { InputProps } from "./types";
 
@@ -27,7 +28,7 @@ export function Input({
     ) : (
         <input
             type={type}
-            className={`input ${variant} ${className}`}
+            className={clsx("input", variant, className)}
             {...register}
             {...rest}
         />

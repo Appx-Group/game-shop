@@ -1,5 +1,6 @@
 import "./styles.scss";
 
+import clsx from "clsx";
 import { Input } from "@/components/form";
 
 import type { CheckboxProps } from "./types";
@@ -12,7 +13,7 @@ export function Checkbox({
     register,
 }: CheckboxProps) {
     return (
-        <div className={`custom-checkbox ${variant} ${className}`}>
+        <div className={clsx("custom-checkbox", variant, className)}>
             <Input type="checkbox" id={id} register={register} />
             <label htmlFor={id}>{label}</label>
         </div>
