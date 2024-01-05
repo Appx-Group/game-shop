@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 interface FormProps {
     children: ReactNode;
     className?: string;
-    onSubmit: (props: any) => void;
+    onSubmit: () => void;
 }
 
 export type { FormProps };

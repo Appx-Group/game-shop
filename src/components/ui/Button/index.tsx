@@ -6,9 +6,10 @@ export function Button({
     children,
     className,
     variant = "primary",
+    ...rest
 }: ButtonProps) {
     return (
-        <button className={`button ${variant} ${className || ""}`}>
+        <button className={`button ${variant} ${className ?? ""}`} {...rest}>
             {children}
         </button>
     );

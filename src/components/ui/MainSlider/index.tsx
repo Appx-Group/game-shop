@@ -51,7 +51,7 @@ export function MainSlider({ banners }: MainSliderProps) {
                                         media={IMAGE_BREAKPOINTS[breakpoint]}
                                     />
                                 ))}
-                              
+
                                 <Image
                                     priority
                                     src={imgUrl}
