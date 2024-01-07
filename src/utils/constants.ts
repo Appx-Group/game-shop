@@ -7,6 +7,7 @@ export const FETCH_AMOUNT = 20;
 
 export const CART_LOCAL_KEY = "cart";
 export const EMAIL_LOCAL_KEY = "email";
+export const CONFIRM_DATE_LOCAL_KEY = "confirm-date";
 export const ACCESS_TOKEN_LOCAL_KEY = "accessToken";
 export const REFRESH_TOKEN_LOCAL_KEY = "refreshToken";
 

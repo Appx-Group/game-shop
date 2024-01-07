@@ -23,5 +23,11 @@ export function useLocalStorage() {
         localStorage.setItem(key, JSON.stringify(newValue));
     };
 
-    return { getLocal, setLocal, updateLocal };
+    const removeLocal = (key: string) => {
+        if (!isClient()) return;
+
+        localStorage.removeItem(key);
+    };
+
+    return { getLocal, setLocal, updateLocal, removeLocal };
 }

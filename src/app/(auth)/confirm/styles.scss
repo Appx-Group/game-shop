@@ -26,5 +26,12 @@
                 line-height: 120%;
             }
         }
+
+        .counterdown {
+            display: inline-block;
+            font-size: 14px;
+            margin-top: 20px;
+            color: $primary-color-30;
+        }
     }
 }

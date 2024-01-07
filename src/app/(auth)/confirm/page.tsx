@@ -3,15 +3,33 @@ import "./styles.scss";
 
 import { OTPInput } from "@/components/form";
 import { Button, Loading } from "@/components/ui";
-import { useAuth, useLocalStorage, useRouter } from "@/hooks";
-import { EMAIL_LOCAL_KEY, formatConfirmEmail, isClient } from "@/utils";
+import {
+    CONFIRM_DATE_LOCAL_KEY,
+    EMAIL_LOCAL_KEY,
+    formatConfirmEmail,
+    isClient,
+} from "@/utils";
+import { useAuth, useLocalStorage, useRouter, useTimer } from "@/hooks";
 
 export default function Confirm() {
     const { redirect } = useRouter();
-    const { getLocal } = useLocalStorage();
     const { isAuthenticated } = useAuth();
+    const { getLocal, removeLocal } = useLocalStorage();
 
     const email = getLocal<string>(EMAIL_LOCAL_KEY);
+    const date = getLocal<Date | string>(CONFIRM_DATE_LOCAL_KEY);
+
+    const { minutes, seconds, timeOver, parse } = useTimer(
+        2,
+        "minutes",
+        new Date(date as string)
+    );
+
+    if (timeOver) {
+        removeLocal(EMAIL_LOCAL_KEY);
+        removeLocal(CONFIRM_DATE_LOCAL_KEY);
+        redirect("<back>");
+    }
 
     if (!isClient()) return <Loading />;
     if (!email?.length) redirect("<back>");
@@ -36,6 +54,9 @@ export default function Confirm() {
                             Enter the code below to confirm you email address.
                         </span>
                     </p>
+                    <span className="counterdown">
+                        {parse(minutes)}:{parse(seconds)}
+                    </span>
                 </div>
                 <OTPInput onFinish={(otp: string) => onFinish(otp)} />
                 <Button>RESEND</Button>

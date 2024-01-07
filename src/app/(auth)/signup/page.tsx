@@ -5,8 +5,8 @@ import Link from "next/link";
 import { Button } from "@/components/ui";
 import { useForm } from "react-hook-form";
 import { useLocalStorage } from "@/hooks";
-import { EMAIL_LOCAL_KEY } from "@/utils";
 import { Form, InputGroup } from "@/components/form";
+import { CONFIRM_DATE_LOCAL_KEY, EMAIL_LOCAL_KEY } from "@/utils";
 
 import type { TSignupForm } from "./types";
 
@@ -17,6 +17,7 @@ export default function SignUp() {
     const onSubmit = (event: TSignupForm) => {
         console.log(event);
         setLocal<string>(EMAIL_LOCAL_KEY, event.email);
+        setLocal<Date | string>(CONFIRM_DATE_LOCAL_KEY, new Date());
     };
 
     return (
