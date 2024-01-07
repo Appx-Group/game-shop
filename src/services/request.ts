@@ -6,7 +6,7 @@ const GET = async (url: string, init?: RequestInit) =>
 const POST = async <T>(
     url: string,
     body: T,
-    headers?: HeadersInit,
+    headers: Headers,
     init?: RequestInit
 ) =>
     await fetch(generateUrl(url), {

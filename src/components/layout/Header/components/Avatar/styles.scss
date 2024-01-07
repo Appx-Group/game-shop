@@ -1,4 +1,4 @@
-@import "@/styles/global/variables", "@/styles/global/mixins";
+@import "@/variables", "@/mixins";
 
 .avatar {
     &__btn {
@@ -9,11 +9,9 @@
         border: none;
         position: relative;
 
-        @media (any-hover: hover) {
-            &:hover {
-                svg {
-                    fill: $white-color-50;
-                }
+        @include any-hover {
+            svg {
+                fill: $white-color-50;
             }
         }
 

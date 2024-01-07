@@ -1,4 +1,4 @@
-@import "@/styles/global/variables", "@/styles/global/mixins";
+@import "@/variables", "@/mixins";
 
 .menu {
     &__link {
@@ -23,10 +23,8 @@
             }
         }
 
-        @media (any-hover: hover) {
-            &:hover {
-                background-color: $primary-color-30;
-            }
+        @include any-hover {
+            background-color: $primary-color-30;
         }
     }
 }

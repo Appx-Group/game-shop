@@ -1,4 +1,4 @@
-@import "@/styles/global/mixins", "@/styles/global/variables";
+@import "@/mixins", "@/variables";
 
 * {
     margin: 0;
@@ -8,17 +8,11 @@
 
     &::-webkit-scrollbar {
         width: 10px;
-        border-radius: 8px;
-        background-color: $gray-light;
+        background-color: $primary-color-80;
     }
 
     &::-webkit-scrollbar-thumb {
-        border-radius: 8px;
-        background-color: rgba($color: $black-secondary, $alpha: 0.7);
-
-        &:hover {
-            background-color: $black-secondary;
-        }
+        background-color: $primary-color-30;
     }
 }
 

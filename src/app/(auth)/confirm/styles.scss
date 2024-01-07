@@ -1,0 +1,30 @@
+@import "@/mixins", "@/variables";
+
+.confirm__page {
+    @include flex();
+    position: relative;
+    margin-block: 50px;
+    min-height: 50vh;
+
+    .container {
+        @include flex(center, flex-start);
+        flex-direction: column;
+        gap: 40px;
+        max-width: 1000px;
+    }
+
+    &--title {
+        text-align: center;
+
+        p {
+            @include flex();
+            flex-direction: column;
+            margin-top: 10px;
+
+            @include media(456) {
+                font-size: 14px;
+                line-height: 120%;
+            }
+        }
+    }
+}

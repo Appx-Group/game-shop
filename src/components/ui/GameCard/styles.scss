@@ -10,13 +10,11 @@
     background-color: $black-light;
     transition: all 0.2s ease;
 
-    @media (any-hover: hover) {
-        &:hover {
-            transform: translateY(-5px);
+    @include any-hover {
+        transform: translateY(-5px);
 
-            .game-card__img::after {
-                background-color: rgba($color: $black, $alpha: 0.2);
-            }
+        .game-card__img::after {
+            background-color: rgba($color: $black, $alpha: 0.2);
         }
     }
 

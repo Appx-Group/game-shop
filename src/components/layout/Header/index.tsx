@@ -1,20 +1,22 @@
 "use client";
+import "./styles.scss";
 
-import { useState } from "react";
-import Link from "next/link";
 import clsx from "clsx";
-import { Icon } from "@/components/ui/index";
+import Link from "next/link";
+import { useState } from "react";
+import { useAuth } from "@/hooks";
+import { Icon } from "@/components/ui";
+import { useCartContext } from "@/context";
+
 import Menu from "./components/Menu";
 import Avatar from "./components/Avatar";
 import CartBtn from "./components/CartBtn";
-import { useCartContext } from "@/context";
-
-import "./styles.scss";
 
 export function Header() {
     const {
         methods: { openCart },
     } = useCartContext();
+    const { isAuthenticated } = useAuth();
     const [openMenu, setOpenMenu] = useState(false);
 
     const closeMenu = () => {
@@ -32,9 +34,19 @@ export function Header() {
                     <Menu closeMenu={closeMenu} />
                     <div className="header__tools">
                         <CartBtn onClick={openCart} />
-                        <Link href="/profile">
-                            <Avatar />
-                        </Link>
+                        {isAuthenticated ? (
+                            <Link href="/profile" onClick={closeMenu}>
+                                <Avatar />
+                            </Link>
+                        ) : (
+                            <Link
+                                href="/login"
+                                onClick={closeMenu}
+                                className="header__login"
+                            >
+                                Login / Sign Up
+                            </Link>
+                        )}
                     </div>
                 </div>
                 <button

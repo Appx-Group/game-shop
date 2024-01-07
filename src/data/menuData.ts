@@ -1,6 +1,6 @@
-import { IMenuLink } from "@/types";
+import { MenuLinkProps } from "@/components/layout/Header/components/MenuLink/types";
 
-export const menuData: IMenuLink[] = [
+export const menuData: MenuLinkProps[] = [
     {
         name: "Store",
         href: "/store",

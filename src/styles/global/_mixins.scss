@@ -23,3 +23,11 @@ $maxWidthContainer: 1440;
         @content;
     }
 }
+
+@mixin any-hover() {
+    @media only screen and (any-hover: hover) {
+        &:hover {
+            @content;
+        }
+    }
+}

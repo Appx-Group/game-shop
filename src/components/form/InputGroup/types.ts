@@ -4,6 +4,7 @@ import type { InputProps } from "../Input/types";
 interface InputGroupProps extends InputProps {
     id: string;
     label: string;
+    mask?: boolean;
     prefixAction?: ReactNode;
 }
 

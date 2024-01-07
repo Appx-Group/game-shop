@@ -1,4 +1,4 @@
-@import "@/styles/global/variables", "@/styles/global/mixins";
+@import "@/variables", "@/mixins";
 
 .cart-btn {
     @include flex();
@@ -13,11 +13,9 @@
         transition: fill 0.3s ease-in;
     }
 
-    @media (any-hover: hover) {
-        &:hover {
-            svg {
-                fill: $white-color-50;
-            }
+    @include any-hover {
+        svg {
+            fill: $white-color-50;
         }
     }
 }

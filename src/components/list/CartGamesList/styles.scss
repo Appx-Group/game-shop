@@ -1,4 +1,4 @@
-@import "@/styles/global/mixins";
+@import "@/mixins";
 
 .cart-games__list {
     @include flex(flex-start, flex-start);
