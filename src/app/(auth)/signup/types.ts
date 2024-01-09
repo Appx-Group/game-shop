@@ -2,4 +2,9 @@ type TSignupForm = {
     email: string;
 };
 
-export type { TSignupForm };
+type TSignupResponse = {
+    code: string;
+    message: string;
+};
+
+export type { TSignupForm, TSignupResponse };

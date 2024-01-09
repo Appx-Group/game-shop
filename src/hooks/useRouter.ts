@@ -21,5 +21,9 @@ export function useRouter() {
         }
     };
 
-    return { router, redirect, pathname };
+    const reload = () => {
+        window.location.reload();
+    };
+
+    return { router, redirect, reload, pathname };
 }

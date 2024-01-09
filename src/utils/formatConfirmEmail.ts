@@ -1,5 +1,8 @@
 export function formatConfirmEmail(email: string) {
-    return `${email?.slice(0, 2)}${email
-        ?.slice(2, email.length - 11)
-        .replace(/./g, "*")}${email?.slice(email.length - 11)}`;
+    const user = email.split("@")[0];
+    const domain = email.split("@")[1];
+
+    return `${user.slice(0, 2)}${user
+        .slice(2, user.length - 1)
+        .replace(/./g, "*")}${user[user.length - 1]}@${domain}`;
 }

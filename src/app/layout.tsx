@@ -2,6 +2,7 @@ import "@/styles/main.scss";
 
 import { Providers } from "./providers";
 import { Roboto } from "next/font/google";
+import { Messages } from "@/components/list";
 import { Header, Footer, Cart } from "@/components/layout";
 
 import type { Metadata } from "next";
@@ -22,6 +23,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
         <html lang="en">
             <body className={roboto.className}>
                 <Providers>
+                    <Messages />
                     <Header />
                     {children}
                     <Footer />

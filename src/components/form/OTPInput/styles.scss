@@ -13,7 +13,7 @@
     @include flex();
     gap: 10px;
 
-    &.in-loading {
+    &.done {
         .otp-input {
             border-color: $blue-light;
         }
@@ -28,7 +28,7 @@
     &.done.fail:not(.in-loading) {
         .otp-input {
             border-color: $red;
-            animation: vibrate 0.2s linear;
+            animation: vibrate 0.2s linear 0.2s;
         }
     }
 

@@ -1,4 +1,4 @@
-@import "@/styles/global/mixins.scss", "@/styles/global/variables.scss";
+@import "@/mixins", "@/variables";
 
 .game-card {
     @include flex(flex-start, flex-start);

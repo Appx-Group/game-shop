@@ -2,22 +2,37 @@
 import "./styles.scss";
 
 import Link from "next/link";
+import { userService } from "@/services";
 import { Button } from "@/components/ui";
 import { useForm } from "react-hook-form";
-import { useLocalStorage } from "@/hooks";
 import { Form, InputGroup } from "@/components/form";
 import { CONFIRM_DATE_LOCAL_KEY, EMAIL_LOCAL_KEY } from "@/utils";
+import { useLoading, useLocalStorage, useMessage, useRouter } from "@/hooks";
 
-import type { TSignupForm } from "./types";
+import type { TResponse } from "@/app/types";
+import type { TSignupForm, TSignupResponse } from "./types";
 
 export default function SignUp() {
+    const { message } = useMessage();
+    const { redirect } = useRouter();
     const { setLocal } = useLocalStorage();
-    const { handleSubmit, register } = useForm<TSignupForm>();
+    const { isLoading, startLoad, stopLoad } = useLoading();
+    const { handleSubmit, register, reset } = useForm<TSignupForm>();
 
-    const onSubmit = (event: TSignupForm) => {
-        console.log(event);
-        setLocal<string>(EMAIL_LOCAL_KEY, event.email);
-        setLocal<Date | string>(CONFIRM_DATE_LOCAL_KEY, new Date());
+    const onSubmit = async ({ email }: TSignupForm) => {
+        startLoad();
+        const response = await userService._signup<TResponse<TSignupResponse>>(
+            email
+        );
+        stopLoad();
+        if (response.data?.code === "CONFIRMATION_LINK_SENT") {
+            setLocal<string>(EMAIL_LOCAL_KEY, email);
+            setLocal<Date | string>(CONFIRM_DATE_LOCAL_KEY, new Date());
+            reset();
+            redirect("/confirm");
+        } else {
+            message.error(response.error.message);
+        }
     };
 
     return (
@@ -48,7 +63,12 @@ export default function SignUp() {
                             Already have an account?{" "}
                             <Link href="/login">Login</Link>
                         </span>
-                        <Button type="submit" className="signup__btn">
+                        <Button
+                            type="submit"
+                            className="signup__btn"
+                            disabled={isLoading}
+                            loading={isLoading}
+                        >
                             Sign Up
                         </Button>
                     </div>

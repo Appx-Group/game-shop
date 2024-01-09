@@ -13,6 +13,7 @@ export function useTimer(
     const [minutes, setMinutes] = useState<number>(0);
     const [seconds, setSeconds] = useState<number>(0);
     const [isOver, setIsOver] = useState<boolean>(false);
+    const [isStop, setIsStop] = useState<boolean>(false);
 
     useEffect(() => {
         const interval = setInterval(() => {
@@ -23,8 +24,11 @@ export function useTimer(
             if (type === "hours") target = time * 60 * 60 * 1000;
             if (type === "minutes") target = time * 60 * 1000;
             if (type === "seconds") target = time * 1000;
+            if (isStop) target = 0;
 
-            const difference = targetDate.getTime() + target - now.getTime();
+            let difference = targetDate.getTime() + target - now.getTime();
+
+            if (difference <= 0) return;
 
             const d = Math.floor(difference / (1000 * 60 * 60 * 24));
             setDay(d);
@@ -46,10 +50,14 @@ export function useTimer(
         return () => clearInterval(interval);
     }, []);
 
+    function stopTimer() {
+        setIsStop(true);
+    }
+
     function parse(time: number) {
         if (time > 9) return time;
         else return `0${time}`;
     }
 
-    return { day, hours, minutes, seconds, timeOver: isOver, parse };
+    return { day, hours, minutes, seconds, timeOver: isOver, parse, stopTimer };
 }

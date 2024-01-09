@@ -13,5 +13,11 @@
         color: $white;
         padding: 5px 10px;
         background-color: $black-light;
+
+        &:-webkit-autofill {
+            -webkit-background-clip: border-box;
+            -webkit-text-fill-color: $white;
+            transition: background-color 5000s ease-in-out 0s;
+        }
     }
 }

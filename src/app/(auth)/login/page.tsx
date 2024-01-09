@@ -46,7 +46,7 @@ export default function Login() {
 
                     <div className="login__page--form-actions">
                         <span className="login__page--form-actions-signup">
-                            Don't have an account?{" "}
+                            Don&squo;t have an account?{" "}
                             <Link href="/signup">Sign Up</Link>
                         </span>
                         <Button type="submit" className="login__btn">

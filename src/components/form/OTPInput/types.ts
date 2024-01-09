@@ -1,7 +1,9 @@
 interface OTPInputProps {
     type?: string;
     digits?: number;
-    onFinish: (otp: string) => { success: boolean };
+    onFinish: (
+        otp: string
+    ) => Promise<{ success: boolean | undefined; redirectUrl: string }>;
     className?: string;
 }
 

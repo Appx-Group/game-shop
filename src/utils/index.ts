@@ -9,7 +9,15 @@ export {
     DEFAULT_INPUT_MASK,
     DEFAULT_INPUT_PLACEHOLDER,
 } from "./constants";
-export { baseUrl, gamesUrl, gameUrlBySlug } from "./urls";
+export {
+    baseUrl,
+    gamesUrl,
+    gameUrlBySlug,
+    loginUrl,
+    signupUrl,
+    registerUrl,
+    confirmationUrl,
+} from "./urls";
 export { generateUrl } from "./generateUrl";
 export { formatCurrency } from "./formatCurrency";
 export { isClient } from "./isClient";

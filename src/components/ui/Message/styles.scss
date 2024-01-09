@@ -1,0 +1,54 @@
+@import "@/mixins", "@/variables";
+
+@keyframes tada {
+    0% {
+        transform: rotate(0);
+    }
+    50% {
+        transform: rotate(10deg);
+    }
+    100% {
+        transform: rotate(-10deg);
+    }
+}
+
+.message {
+    @include flex(center, space-between);
+    gap: 10px;
+    padding-inline: 20px;
+    width: fit-content;
+    height: 40px;
+    border-radius: 4px;
+    background-color: $black-light;
+    border: 1px solid transparent;
+    font-size: 14px;
+    line-height: 120%;
+
+    svg {
+        animation: tada 0.4s linear 2 backwards;
+    }
+
+    &.success {
+        color: $green;
+        border-color: $green;
+        fill: $green;
+    }
+
+    &.error {
+        color: $red;
+        border-color: $red;
+        fill: $red;
+    }
+
+    &.warning {
+        color: $orange;
+        border-color: $orange;
+        fill: $orange;
+    }
+
+    &.info {
+        color: $blue-light;
+        border-color: $blue-light;
+        fill: $blue-light;
+    }
+}

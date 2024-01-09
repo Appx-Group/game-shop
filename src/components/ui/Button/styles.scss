@@ -1,8 +1,53 @@
-@import "@/styles/global/variables.scss", "@/styles/global/mixins.scss";
+@import "@/variables", "@/mixins";
+
+@keyframes loading {
+    0% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    50% {
+        transform: scale(1.2);
+        opacity: 0.3;
+    }
+    100% {
+        transform: scale(0.8);
+        opacity: 1;
+    }
+}
 
 .button {
     position: relative;
     border-radius: 8px;
+
+    &__loading {
+        @include flex(center, flex-start);
+        gap: 5px;
+
+        &--dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background-color: red;
+            animation: loading 1s ease infinite forwards;
+
+            &.first {
+                animation-delay: 0.2s;
+            }
+
+            &.second {
+                animation-delay: 0.5s;
+            }
+
+            &.third {
+                animation-delay: 0.8s;
+            }
+        }
+    }
+
+    &:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+    }
 
     &.primary {
         padding: 12px 42px;
@@ -25,5 +70,13 @@
         padding: 6px 12px;
         color: $white;
         background-color: $black-light;
+    }
+
+    &.primary,
+    &.fetch-more,
+    &.prefix {
+        .button__loading--dot {
+            background-color: $white;
+        }
     }
 }

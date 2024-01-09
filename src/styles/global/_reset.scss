@@ -25,6 +25,7 @@ body {
     display: flex;
     flex-direction: column;
     color: $white;
+    min-height: 100svh;
     background-color: $black;
     scroll-behavior: smooth;
     cursor: crosshair;
