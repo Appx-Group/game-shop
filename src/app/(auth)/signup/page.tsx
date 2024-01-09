@@ -2,26 +2,31 @@
 import "./styles.scss";
 
 import Link from "next/link";
-import { userService } from "@/services";
-import { Button } from "@/components/ui";
+import { authService } from "@/services";
+import { useAuthContext } from "@/context";
 import { useForm } from "react-hook-form";
+import { Button, Loading } from "@/components/ui";
 import { Form, InputGroup } from "@/components/form";
-import { CONFIRM_DATE_LOCAL_KEY, EMAIL_LOCAL_KEY } from "@/utils";
+import { CONFIRM_DATE_LOCAL_KEY, EMAIL_LOCAL_KEY, isClient } from "@/utils";
 import { useLoading, useLocalStorage, useMessage, useRouter } from "@/hooks";
 
 import type { TResponse } from "@/app/types";
 import type { TSignupForm, TSignupResponse } from "./types";
 
-export default function SignUp() {
+export default function SignUpPage() {
     const { message } = useMessage();
     const { redirect } = useRouter();
     const { setLocal } = useLocalStorage();
+    const { isAuthenticated } = useAuthContext();
     const { isLoading, startLoad, stopLoad } = useLoading();
     const { handleSubmit, register, reset } = useForm<TSignupForm>();
 
+    if (!isClient()) return <Loading />;
+    if (isAuthenticated) redirect("/");
+
     const onSubmit = async ({ email }: TSignupForm) => {
         startLoad();
-        const response = await userService._signup<TResponse<TSignupResponse>>(
+        const response = await authService._signup<TResponse<TSignupResponse>>(
             email
         );
         stopLoad();
@@ -30,6 +35,7 @@ export default function SignUp() {
             setLocal<Date | string>(CONFIRM_DATE_LOCAL_KEY, new Date());
             reset();
             redirect("/confirm");
+            message.success("Check your email for confirmation link");
         } else {
             message.error(response.error.message);
         }

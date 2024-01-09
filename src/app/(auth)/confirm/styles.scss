@@ -4,7 +4,7 @@
     @include flex();
     position: relative;
     margin-block: 50px;
-    min-height: 50vh;
+    min-height: 50svh;
 
     .container {
         @include flex(center, flex-start);

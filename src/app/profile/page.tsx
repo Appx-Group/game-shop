@@ -17,7 +17,7 @@ export default function UserProfile() {
     const { handleSubmit, register } = useForm<TProfileForm>();
 
     if (!isClient()) return <Loading />;
-    if (!isAuthenticated) redirect("/login", { redirect: "/profile" });
+    if (!isAuthenticated) redirect("/login?redirect=/profile");
 
     function onSubmit(event: TProfileForm) {
         console.log(event);

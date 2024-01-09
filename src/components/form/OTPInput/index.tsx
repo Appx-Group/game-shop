@@ -10,6 +10,7 @@ import type { OTPInputProps } from "./types";
 export function OTPInput({
     className,
     onFinish,
+    defaultValue,
     digits = 6,
     type = "number",
 }: OTPInputProps) {
@@ -19,7 +20,7 @@ export function OTPInput({
     const [status, setStatus] = useState<string | null>(null);
     const [isLoading, setIsLoading] = useState<boolean>(false);
     const [activeInput, setActiveInput] = useState<number>(0);
-    const [pastedOtp, setPastedOtp] = useState<string>("");
+    const [pastedOtp, setPastedOtp] = useState<string>(defaultValue ?? "");
     const [otp, setOtp] = useState<string[]>(Array(digits).fill(""));
 
     const reset = () => {
@@ -104,12 +105,15 @@ export function OTPInput({
         }
 
         const checkCode = async () => {
-            const { success, redirectUrl } = await onFinish(otp.join(""));
+            const { success, redirectUrl, callBack } = await onFinish(
+                otp.join("")
+            );
             setStatus(success ? "success" : "fail");
 
             if (success) {
                 setTimeout(() => {
                     redirect(redirectUrl);
+                    if (callBack) callBack();
                 }, 1000);
             }
         };

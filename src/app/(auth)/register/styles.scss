@@ -1,0 +1,57 @@
+@import "@/mixins", "@/variables";
+
+.register__page {
+    position: relative;
+
+    .register__form {
+        position: relative;
+        display: grid;
+        gap: 50px;
+        margin-top: 80px;
+
+        @include media(700) {
+            margin-top: 40px;
+        }
+
+        &--title {
+            text-align: center;
+
+            h1 {
+                font-size: 42px;
+            }
+        }
+
+        &--inputs {
+            width: 100%;
+            display: grid;
+            column-gap: 15px;
+            row-gap: 25px;
+            align-items: flex-end;
+            grid-template-columns: repeat(2, 1fr);
+
+            @include media(700) {
+                display: flex !important;
+                flex-direction: column;
+                align-items: center;
+
+                .input-group,
+                .input-group input {
+                    max-width: 100%;
+                }
+            }
+        }
+
+        .register-btn {
+            justify-self: flex-end;
+
+            @include media(700) {
+                width: 100%;
+                justify-self: center;
+            }
+        }
+
+        .input-group:nth-child(even) {
+            justify-self: flex-end;
+        }
+    }
+}

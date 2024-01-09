@@ -4,8 +4,8 @@ import "./styles.scss";
 import clsx from "clsx";
 import Link from "next/link";
 import { useState } from "react";
-import { useAuth } from "@/hooks";
 import { Icon } from "@/components/ui";
+import { useAuthContext } from "@/context";
 import { useCartContext } from "@/context";
 
 import Menu from "./components/Menu";
@@ -16,7 +16,7 @@ export function Header() {
     const {
         methods: { openCart },
     } = useCartContext();
-    const { isAuthenticated } = useAuth();
+    const { isAuthenticated } = useAuthContext();
     const [openMenu, setOpenMenu] = useState(false);
 
     const closeMenu = () => {

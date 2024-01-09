@@ -5,10 +5,30 @@ export function useMessage() {
     const { addMessage } = useMessageContext();
 
     const message = {
-        success: (message: string) => addMessage({ type: "success", message }),
-        error: (message: string) => addMessage({ type: "error", message }),
-        warning: (message: string) => addMessage({ type: "warning", message }),
-        info: (message: string) => addMessage({ type: "info", message }),
+        success: (message: string | string[]) =>
+            addMessage({
+                type: "success",
+                message:
+                    typeof message === "string" ? message : message.join(" "),
+            }),
+        error: (message: string | string[]) =>
+            addMessage({
+                type: "error",
+                message:
+                    typeof message === "string" ? message : message.join(" "),
+            }),
+        warning: (message: string | string[]) =>
+            addMessage({
+                type: "warning",
+                message:
+                    typeof message === "string" ? message : message.join(" "),
+            }),
+        info: (message: string | string[]) =>
+            addMessage({
+                type: "info",
+                message:
+                    typeof message === "string" ? message : message.join(" "),
+            }),
     };
 
     return { message };

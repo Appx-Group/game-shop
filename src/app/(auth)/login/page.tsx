@@ -2,18 +2,50 @@
 import "./styles.scss";
 
 import Link from "next/link";
-import { Button } from "@/components/ui";
+import { isClient } from "@/utils";
+import { authService } from "@/services";
 import { useForm } from "react-hook-form";
+import { useAuthContext } from "@/context";
+import { Button, Loading } from "@/components/ui";
+import { useSearchParams } from "next/navigation";
 import { Form, InputGroup } from "@/components/form";
+import { useLoading, useMessage, useRouter } from "@/hooks";
 
-import type { TLoginForm } from "./types";
+import type { TResponse } from "@/app/types";
+import type { TLoginForm, TLoginResponse } from "./types";
 
-export default function Login() {
-    const { handleSubmit, register } = useForm<TLoginForm>();
+export default function LoginPage() {
+    const searchParams = useSearchParams();
+    const { message } = useMessage();
+    const { redirect } = useRouter();
+    const { logIn, isAuthenticated } = useAuthContext();
+    const { isLoading, startLoad, stopLoad } = useLoading();
+    const { handleSubmit, register, reset } = useForm<TLoginForm>();
 
-    function onSubmit(event: TLoginForm) {
-        console.log(event);
-    }
+    const redirectUrl = searchParams.get("redirect") ?? "/";
+
+    if (!isClient()) return <Loading />;
+    if (isAuthenticated) redirect("/");
+
+    const onSubmit = async (data: TLoginForm) => {
+        startLoad();
+        const response = await authService._login<TResponse<TLoginResponse>>(
+            data
+        );
+        stopLoad();
+        if (
+            response.success &&
+            !!response.data?.accessToken.length &&
+            !!response.data?.refreshToken.length
+        ) {
+            logIn(response.data.accessToken, response.data.refreshToken);
+            reset();
+            redirect(redirectUrl);
+            message.success("Logged in successfully!");
+        } else {
+            message.error(response.error.message ?? "User not found!");
+        }
+    };
 
     return (
         <main className="login__page">
@@ -38,6 +70,7 @@ export default function Login() {
                         <InputGroup
                             id="password"
                             label="Password"
+                            type="password"
                             register={register("password", {
                                 required: "Please fill the input",
                             })}
@@ -46,10 +79,15 @@ export default function Login() {
 
                     <div className="login__page--form-actions">
                         <span className="login__page--form-actions-signup">
-                            Don&squo;t have an account?{" "}
+                            Don&apos;t have an account?{" "}
                             <Link href="/signup">Sign Up</Link>
                         </span>
-                        <Button type="submit" className="login__btn">
+                        <Button
+                            type="submit"
+                            className="login__btn"
+                            disabled={isLoading}
+                            loading={isLoading}
+                        >
                             Log In
                         </Button>
                     </div>

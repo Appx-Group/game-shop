@@ -28,7 +28,7 @@ export function useTimer(
 
             let difference = targetDate.getTime() + target - now.getTime();
 
-            if (difference <= 0) return;
+            if (difference <= 0) return setIsOver(true);
 
             const d = Math.floor(difference / (1000 * 60 * 60 * 24));
             setDay(d);
@@ -43,8 +43,6 @@ export function useTimer(
 
             const s = Math.floor((difference % (1000 * 60)) / 1000);
             setSeconds(s);
-
-            if (d === 0 && h === 0 && m === 0 && s === 0) setIsOver(true);
         }, 1000);
 
         return () => clearInterval(interval);

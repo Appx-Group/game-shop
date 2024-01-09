@@ -1,20 +1,20 @@
-import { gamesService } from "@/services";
+"use client";
+import { isClient } from "@/utils";
+import { Loading } from "@/components/ui";
+import { useGamesContext } from "@/context";
 import { GamesList } from "@/components/list";
 
-import type { TResponse } from "@/app/types";
-import type { TGame } from "@/components/ui/GameCard/types";
+export default function HomePage() {
+    const { games } = useGamesContext();
 
-export default async function Home() {
-    const response = await gamesService._getAll<
-        TResponse<{ games: TGame[] }>
-    >();
-    const games = response.data?.games;
-
+    if (!isClient()) return <Loading />;
     if (!games) return;
 
     return (
         <main>
-            <div className="container"></div>
+            <div className="container">
+                <GamesList games={games} />
+            </div>
         </main>
     );
 }

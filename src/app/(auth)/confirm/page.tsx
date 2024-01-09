@@ -1,22 +1,34 @@
 "use client";
 import "./styles.scss";
 
+import { useEffect } from "react";
 import { TResponse } from "@/app/types";
-import { userService } from "@/services";
+import { authService } from "@/services";
 import { OTPInput } from "@/components/form";
 import { Button, Loading } from "@/components/ui";
+import { useSearchParams } from "next/navigation";
 import {
     CONFIRM_DATE_LOCAL_KEY,
     EMAIL_LOCAL_KEY,
     formatConfirmEmail,
     isClient,
 } from "@/utils";
-import { useAuth, useLocalStorage, useRouter, useTimer } from "@/hooks";
+import {
+    useAuth,
+    useLocalStorage,
+    useMessage,
+    useRouter,
+    useTimer,
+} from "@/hooks";
 
-export default function Confirm() {
+export default function ConfirmPage() {
+    const searchParams = useSearchParams();
+    const { message } = useMessage();
     const { isAuthenticated } = useAuth();
     const { redirect, reload } = useRouter();
     const { getLocal, setLocal, removeLocal } = useLocalStorage();
+
+    const redirectedCode = searchParams.get("code");
 
     const email = getLocal<string>(EMAIL_LOCAL_KEY);
     const date = getLocal<Date | string>(CONFIRM_DATE_LOCAL_KEY);
@@ -27,28 +39,42 @@ export default function Confirm() {
         new Date(date as string)
     );
 
-    if (timeOver) {
-        // removeLocal(EMAIL_LOCAL_KEY);
-        // removeLocal(CONFIRM_DATE_LOCAL_KEY);
-    }
+    const { timeOver: timeOut, stopTimer: stopTimeOut } = useTimer(
+        5,
+        "minutes",
+        new Date(date as string)
+    );
+
+    useEffect(() => {
+        if (timeOut) {
+            removeLocal(EMAIL_LOCAL_KEY);
+            removeLocal(CONFIRM_DATE_LOCAL_KEY);
+            message.warning("Time out. Please try again!");
+        }
+    }, [timeOut]);
+
+    if (!isClient()) return <Loading />;
+    if (!email?.length) redirect("<back>");
+    if (isAuthenticated) redirect("/");
 
     const resend = () => {
         setLocal(CONFIRM_DATE_LOCAL_KEY, new Date());
         reload();
     };
 
-    if (!isClient()) return <Loading />;
-    if (!email?.length) redirect("<back>");
-    if (isAuthenticated) redirect("<back>");
-
     const onFinish = async (otp: string) => {
-        const response = await userService._confirm<
+        const response = await authService._confirm<
             TResponse<{ isEmailConfirmed: boolean }>
         >(email as string, Number(otp));
 
         return {
             success: response.data?.isEmailConfirmed,
-            redirectUrl: "/",
+            redirectUrl: "/register",
+            callBack: () => {
+                stopTimer();
+                stopTimeOut();
+                removeLocal(CONFIRM_DATE_LOCAL_KEY);
+            },
         };
     };
 
@@ -67,13 +93,14 @@ export default function Confirm() {
                             Enter the code below to confirm you email address.
                         </span>
                     </p>
-                    {!timeOver && (
-                        <span className="counterdown">
-                            {parse(minutes)}:{parse(seconds)}
-                        </span>
-                    )}
+                    <span className="counterdown">
+                        {parse(minutes)}:{parse(seconds)}
+                    </span>
                 </div>
-                <OTPInput onFinish={(otp: string) => onFinish(otp)} />
+                <OTPInput
+                    onFinish={(otp: string) => onFinish(otp)}
+                    defaultValue={redirectedCode}
+                />
                 <Button disabled={!timeOver} onClick={resend}>
                     RESEND
                 </Button>

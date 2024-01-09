@@ -7,3 +7,4 @@ export { GameProductCard } from "./GameProductCard";
 export { GameCartCard } from "./GameCartCard";
 export { Loading } from "./Loading";
 export { Message } from "./Message";
+export { ComingSoon } from "./ComingSoon";

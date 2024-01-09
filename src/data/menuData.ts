@@ -3,7 +3,7 @@ import { MenuLinkProps } from "@/components/layout/Header/components/MenuLink/ty
 export const menuData: MenuLinkProps[] = [
     {
         name: "Store",
-        href: "/store",
+        href: "/",
     },
     {
         name: "News",
@@ -11,7 +11,7 @@ export const menuData: MenuLinkProps[] = [
     },
     {
         name: "FAQ",
-        href: "/fac",
+        href: "/faq",
     },
     {
         name: "Help",
@@ -19,6 +19,6 @@ export const menuData: MenuLinkProps[] = [
     },
     {
         name: "About",
-        href: "about",
+        href: "/about",
     },
 ];

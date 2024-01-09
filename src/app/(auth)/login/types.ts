@@ -3,4 +3,9 @@ type TLoginForm = {
     password: string;
 };
 
-export type { TLoginForm };
+type TLoginResponse = {
+    accessToken: string;
+    refreshToken: string;
+};
+
+export type { TLoginForm, TLoginResponse };
