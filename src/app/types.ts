@@ -1,3 +1,5 @@
+import type { ReactNode } from "react";
+
 type TParamsSlug = {
     params: {
         slug: string;
@@ -23,4 +25,19 @@ type TResponse<TData> = {
     };
 };
 
-export type { TParamsSlug, TParamsId, TResponse };
+interface RootLayoutProps {
+    children: ReactNode;
+}
+
+interface ErrorPageProps {
+    error: Error & { digest?: string };
+    reset: () => void;
+}
+
+export type {
+    TParamsSlug,
+    TParamsId,
+    TResponse,
+    RootLayoutProps,
+    ErrorPageProps,
+};

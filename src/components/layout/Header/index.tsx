@@ -32,7 +32,9 @@ export function Header() {
                     <Menu closeMenu={closeMenu} />
                     <div className="header__tools">
                         <CartBtn onClick={openCart} />
-                        <Avatar />
+                        <Link href="/profile">
+                            <Avatar />
+                        </Link>
                     </div>
                 </div>
                 <button
