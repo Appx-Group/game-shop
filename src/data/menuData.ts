@@ -1,9 +1,9 @@
-import { IMenuLink } from "@/types";
+import { MenuLinkProps } from "@/components/layout/Header/components/MenuLink/types";
 
-export const menuData: IMenuLink[] = [
+export const menuData: MenuLinkProps[] = [
     {
         name: "Store",
-        href: "/store",
+        href: "/",
     },
     {
         name: "News",
@@ -11,7 +11,7 @@ export const menuData: IMenuLink[] = [
     },
     {
         name: "FAQ",
-        href: "/fac",
+        href: "/faq",
     },
     {
         name: "Help",
@@ -19,6 +19,6 @@ export const menuData: IMenuLink[] = [
     },
     {
         name: "About",
-        href: "about",
+        href: "/about",
     },
 ];

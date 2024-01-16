@@ -1,4 +1,4 @@
-@import "@/styles/global/mixins", "@/styles/global/variables";
+@import "@/mixins", "@/variables";
 
 .game-cart-card {
     @include flex(flex-start, flex-start);

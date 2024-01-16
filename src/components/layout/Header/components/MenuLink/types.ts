@@ -1,5 +1,6 @@
-import { IMenuLink } from "@/types";
-
-type MenuLinkProps = IMenuLink;
+type MenuLinkProps = {
+    href: string;
+    name: string;
+};
 
 export type { MenuLinkProps };

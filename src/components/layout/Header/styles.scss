@@ -1,4 +1,4 @@
-@import "@/styles/global/variables", "@/styles/global/mixins";
+@import "@/variables", "@/mixins";
 
 .header {
     width: 100%;
@@ -34,10 +34,9 @@
 
         svg {
             transition: transform 0.3s ease;
-            @media (any-hover: hover) {
-                &:hover {
-                    transform: translateY(-2px);
-                }
+
+            @include any-hover {
+                transform: translateY(-2px);
             }
         }
 
@@ -84,6 +83,16 @@
         @include media(1024) {
             width: 100%;
             justify-content: space-between;
+        }
+    }
+
+    &__login {
+        font-size: 14px;
+        color: $white-color-30;
+        transition: all 0.3s ease-in;
+
+        @include any-hover {
+            color: $white-color-50;
         }
     }
 

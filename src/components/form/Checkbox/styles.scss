@@ -1,4 +1,4 @@
-@import "@/styles/global/mixins", "@/styles/global/variables";
+@import "@/mixins", "@/variables";
 
 .custom-checkbox {
     @include flex(center, flex-start);
@@ -9,7 +9,7 @@
         width: 20px;
         height: 20px;
         appearance: none;
-        accent-color: none;
+        accent-color: transparent;
         background-color: transparent;
 
         &::after {

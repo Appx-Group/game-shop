@@ -17,7 +17,7 @@ type TResponse<TData> = {
     data: TData | null;
     timestamp: string;
     error: {
-        message: string;
+        message: string | string[];
         error: string;
         statusCode: number;
         path: string;

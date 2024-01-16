@@ -2,15 +2,22 @@
 import "./styles.scss";
 
 import Link from "next/link";
-import { formatCurrency } from "@/utils";
+import { useAuth } from "@/hooks";
+import { useRouter } from "@/hooks";
 import { useForm } from "react-hook-form";
-import { Button, Icon } from "@/components/ui";
+import { formatCurrency, isClient } from "@/utils";
+import { Button, Icon, Loading } from "@/components/ui";
 import { Checkbox, Form, InputGroup } from "@/components/form";
 
 import type { TProfileForm } from "./types";
 
 export default function UserProfile() {
+    const { redirect } = useRouter();
+    const { isAuthenticated } = useAuth();
     const { handleSubmit, register } = useForm<TProfileForm>();
+
+    if (!isClient()) return <Loading />;
+    if (!isAuthenticated) redirect("/login?redirect=/profile");
 
     function onSubmit(event: TProfileForm) {
         console.log(event);
@@ -53,7 +60,7 @@ export default function UserProfile() {
                             id="password"
                             label="Password"
                             type="password"
-                            defaultValue="Alisherov_044"
+                            defaultValue={"Alisherov_044".replace(/./g, "*")}
                             prefixAction={
                                 <Button type="button" variant="prefix">
                                     reset
@@ -61,11 +68,10 @@ export default function UserProfile() {
                             }
                         />
                         <InputGroup
+                            mask
                             id="phone-number"
                             label="Phone Number"
                             type="tel"
-                            mask="+(999) 99 999-99-99"
-                            maskPlaceholder="+(___) __ ___-__-__"
                             register={register("phone_number")}
                         />
                         <InputGroup

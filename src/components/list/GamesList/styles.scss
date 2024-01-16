@@ -1,9 +1,10 @@
-@import "@/styles/global/mixins.scss";
+@import "@/mixins";
 
 .games__list {
     position: relative;
     display: grid;
     grid-gap: 20px;
+    padding-block: 20px;
     grid-auto-flow: row;
     grid-template-columns: repeat(5, 1fr);
 

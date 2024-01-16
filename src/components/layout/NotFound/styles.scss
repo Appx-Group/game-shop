@@ -1,8 +1,8 @@
-@import "@/styles/global/mixins", "@/styles/global/variables";
+@import "@/mixins", "@/variables";
 
 .not-found {
     position: relative;
-    min-height: 50vh;
+    min-height: 50svh;
     padding-block: 40px;
 
     .container {
