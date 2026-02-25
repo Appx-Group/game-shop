@@ -10,13 +10,13 @@ import { Obstacle } from "./components/Obstacle";
 import { Coin } from "./components/Coin";
 import { Boss } from "./components/Boss";
 import { EndRamp } from "./components/EndRamp";
+import { Particles } from "./components/Particles";
 import { HUD } from "./ui/HUD";
 import { MainMenu } from "./ui/MainMenu";
 import { Results } from "./ui/Results";
 import { UpgradeShop } from "./ui/UpgradeShop";
 import { BossHP } from "./ui/BossHP";
 import { useGameStore } from "./store";
-import { getBossZ, getEndRampZ } from "./systems/levelRunner";
 import { levels } from "./levels/levels";
 
 function Scene() {
@@ -36,12 +36,23 @@ function Scene() {
         <>
             <GameCamera />
 
-            {/* Lighting */}
-            <ambientLight intensity={0.6} />
+            {/* Lighting - warm sunlight setup */}
+            <ambientLight intensity={0.5} color="#b3c6ff" />
             <directionalLight
-                position={[10, 20, 10]}
-                intensity={0.8}
-                castShadow={false}
+                position={[8, 25, 15]}
+                intensity={1.0}
+                color="#fff5e1"
+            />
+            <directionalLight
+                position={[-5, 10, -10]}
+                intensity={0.3}
+                color="#8fa8ff"
+            />
+            {/* Rim light from behind for depth */}
+            <directionalLight
+                position={[0, 5, 30]}
+                intensity={0.2}
+                color="#ffcc80"
             />
 
             {/* Track */}
@@ -49,6 +60,9 @@ function Scene() {
 
             {/* Crowd */}
             <Crowd />
+
+            {/* Particles */}
+            <Particles />
 
             {/* Level segments */}
             {(phase === "playing" || phase === "boss") &&
@@ -99,11 +113,30 @@ function Scene() {
                 />
             )}
 
-            {/* Sky / background plane */}
-            <mesh position={[0, 20, 200]} rotation={[0, 0, 0]}>
-                <planeGeometry args={[500, 100]} />
+            {/* Sky dome - gradient effect using two large planes */}
+            <mesh position={[0, 40, 150]} rotation={[-0.2, 0, 0]}>
+                <planeGeometry args={[600, 200]} />
                 <meshBasicMaterial color="#87ceeb" />
             </mesh>
+            <mesh position={[0, -5, 200]} rotation={[-0.8, 0, 0]}>
+                <planeGeometry args={[600, 150]} />
+                <meshBasicMaterial color="#a8d8ea" />
+            </mesh>
+
+            {/* Distant clouds - decorative */}
+            {[30, 70, 120, 180, 250].map((cz, i) => (
+                <mesh
+                    key={`cloud-${i}`}
+                    position={[
+                        (i % 2 === 0 ? -1 : 1) * (8 + i * 3),
+                        15 + (i % 3) * 3,
+                        cz,
+                    ]}
+                >
+                    <sphereGeometry args={[2 + i * 0.5, 8, 6]} />
+                    <meshBasicMaterial color="#ffffff" transparent opacity={0.6} />
+                </mesh>
+            ))}
         </>
     );
 }
@@ -191,8 +224,8 @@ export function CrowdRunnerGame() {
                 gl={{ antialias: true, alpha: false }}
                 style={{ width: "100%", height: "100%" }}
             >
-                <color attach="background" args={["#1a1a2e"]} />
-                <fog attach="fog" args={["#1a1a2e", 80, 200]} />
+                <color attach="background" args={["#1a2a3e"]} />
+                <fog attach="fog" args={["#1a2a3e", 100, 250]} />
                 <Scene />
             </Canvas>
 

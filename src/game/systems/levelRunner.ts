@@ -4,6 +4,8 @@ import { processSegments } from "./collisionSystem";
 import type { CrowdData } from "./crowdSystem";
 import { setCrowdCount } from "./crowdSystem";
 import type { GateSegment } from "../types";
+import { particlePool } from "../components/Particles";
+import { triggerShake } from "../components/GameCamera";
 
 export function getLevelSpeed(): number {
     const state = useGameStore.getState();
@@ -36,7 +38,6 @@ export function updateLevelRunner(
 
     useGameStore.setState({ crowdZ: newZ });
 
-    // Process segment collisions
     const { gateResults, obstacleHits, coinCollects } = processSegments(
         state.levelSegments,
         prevCrowdZ,
@@ -44,31 +45,47 @@ export function updateLevelRunner(
         crowdX
     );
 
-    // Apply gate effects
+    // Apply gate effects with particles
     for (const result of gateResults) {
         const gate = state.levelSegments[result.index] as GateSegment;
         const effect = result.side === "left" ? gate.left : gate.right;
+        const prevCount = useGameStore.getState().crowdCount;
         useGameStore.getState().applyGate(effect.op, effect.value);
         useGameStore.getState().markSegmentPassed(result.index);
-        setCrowdCount(crowdData, useGameStore.getState().crowdCount);
+        const newCount = useGameStore.getState().crowdCount;
+        setCrowdCount(crowdData, newCount);
+
+        // Emit particles at gate position
+        const good = newCount > prevCount;
+        particlePool.emit(crowdX, 1.5, gate.z, good ? 25 : 15, good);
+        if (good) {
+            triggerShake(0.15);
+        } else {
+            triggerShake(0.3);
+        }
     }
 
-    // Apply obstacle hits
+    // Apply obstacle hits with particles
     for (const idx of obstacleHits) {
         const obstacle = state.levelSegments[idx];
         if (obstacle.type === "obstacle") {
             useGameStore.getState().hitObstacle(obstacle.loss);
             useGameStore.getState().markSegmentPassed(idx);
             setCrowdCount(crowdData, useGameStore.getState().crowdCount);
+
+            particlePool.emit(crowdX, 1, obstacle.z, 12, false);
+            triggerShake(0.25);
         }
     }
 
-    // Collect coins
+    // Collect coins with particles
     for (const idx of coinCollects) {
         const coin = state.levelSegments[idx];
         if (coin.type === "coins") {
             useGameStore.getState().collectCoins(coin.value);
             useGameStore.getState().markSegmentPassed(idx);
+
+            particlePool.emit(0, 1.5, coin.z, 10, true);
         }
     }
 
@@ -76,6 +93,7 @@ export function updateLevelRunner(
     const bossZ = getBossZ();
     if (newZ >= bossZ && state.phase === "playing") {
         useGameStore.setState({ phase: "boss" });
+        triggerShake(0.5);
     }
 
     // Check game over

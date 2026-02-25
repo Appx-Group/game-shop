@@ -8,7 +8,8 @@ interface EndRampProps {
     multipliers: number[];
 }
 
-const STEP_COLORS = ["#4caf50", "#2196f3", "#ff9800", "#f44336"];
+const STEP_COLORS = ["#43a047", "#1e88e5", "#fb8c00", "#e53935"];
+const STEP_GLOW = ["#66bb6a", "#42a5f5", "#ffa726", "#ef5350"];
 
 export function EndRamp({ z, multipliers }: EndRampProps) {
     return (
@@ -17,31 +18,43 @@ export function EndRamp({ z, multipliers }: EndRampProps) {
                 const stepZ = z + i * END_RAMP_STEP_DEPTH;
                 const stepY = (i + 1) * END_RAMP_STEP_HEIGHT;
                 const color = STEP_COLORS[i % STEP_COLORS.length];
+                const glow = STEP_GLOW[i % STEP_GLOW.length];
 
                 return (
                     <group key={i}>
-                        <mesh
-                            position={[0, stepY / 2, stepZ]}
-                        >
+                        {/* Step platform */}
+                        <mesh position={[0, stepY / 2, stepZ]}>
                             <boxGeometry
-                                args={[
-                                    TRACK_WIDTH,
-                                    stepY,
-                                    END_RAMP_STEP_DEPTH,
-                                ]}
+                                args={[TRACK_WIDTH, stepY, END_RAMP_STEP_DEPTH]}
                             />
-                            <meshLambertMaterial
+                            <meshPhongMaterial
                                 color={color}
+                                shininess={50}
                                 transparent
-                                opacity={0.8}
+                                opacity={0.85}
                             />
                         </mesh>
+                        {/* Glow strip on top face */}
+                        <mesh
+                            position={[0, stepY + 0.01, stepZ]}
+                            rotation={[-Math.PI / 2, 0, 0]}
+                        >
+                            <planeGeometry args={[TRACK_WIDTH, END_RAMP_STEP_DEPTH]} />
+                            <meshBasicMaterial
+                                color={glow}
+                                transparent
+                                opacity={0.4}
+                            />
+                        </mesh>
+                        {/* Label */}
                         <Text
-                            position={[0, stepY + 0.8, stepZ]}
-                            fontSize={1.2}
+                            position={[0, stepY + 0.9, stepZ]}
+                            fontSize={1.4}
                             color="white"
                             anchorX="center"
                             anchorY="middle"
+                            outlineWidth={0.05}
+                            outlineColor="#000000"
                             font={undefined}
                         >
                             {`x${mult}`}
