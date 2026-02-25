@@ -10,11 +10,12 @@ import {
     updateCrowdPositions,
     setCrowdCount,
 } from "../systems/crowdSystem";
-import { updateLevelRunner } from "../systems/levelRunner";
+import { updateLevelRunner, updateEndRamp, resetEndRampTimer } from "../systems/levelRunner";
 import { useGameStore } from "../store";
 import {
     BOSS_FIGHT_CHARGE_SPEED,
     BOSS_DAMAGE_INTERVAL,
+    END_RAMP_SPEED,
 } from "../constants";
 
 const tempMatrix = new THREE.Matrix4();
@@ -129,7 +130,7 @@ export function Crowd() {
     // Subscribe to phase changes to init/reset crowd
     useEffect(() => {
         const unsubscribe = useGameStore.subscribe((state) => {
-            if (state.phase === "playing" && prevCountRef.current === 0) {
+            if ((state.phase === "playing" || state.phase === "countdown") && prevCountRef.current === 0) {
                 initCrowd(crowdDataRef.current, state.crowdCount, 0);
                 prevCountRef.current = state.crowdCount;
             }
@@ -176,7 +177,8 @@ export function Crowd() {
 
             const cs = useGameStore.getState();
             if (cs.bossDefeated && cs.phase === "boss") {
-                useGameStore.getState().endLevel(true);
+                resetEndRampTimer();
+                useGameStore.setState({ phase: "endRamp" });
             }
             if (cs.crowdCount <= 0 && cs.bossHP > 0) {
                 useGameStore.getState().endLevel(false);
@@ -192,6 +194,21 @@ export function Crowd() {
                 crowdZ: state.crowdZ + BOSS_FIGHT_CHARGE_SPEED * 0.3 * dt,
                 time: state.time + dt,
             });
+        } else if (state.phase === "countdown") {
+            // Show crowd idle with bounce, no forward movement
+            updateCrowdPositions(crowdDataRef.current, state.crowdX, state.crowdZ, state.time + dt, dt);
+            useGameStore.setState({ time: state.time + dt });
+        } else if (state.phase === "endRamp") {
+            updateEndRamp(dt);
+            const cs = useGameStore.getState();
+            updateCrowdPositions(crowdDataRef.current, cs.crowdX, cs.crowdZ, cs.time, dt);
+        } else if (state.phase === "menu") {
+            // Demo crowd - idle bounce at origin
+            if (crowdDataRef.current.count === 0) {
+                initCrowd(crowdDataRef.current, 20, 0);
+            }
+            updateCrowdPositions(crowdDataRef.current, 0, state.time * 3, state.time + dt, dt);
+            useGameStore.setState({ time: state.time + dt });
         }
 
         // Update InstancedMesh matrices with running bounce animation

@@ -1,11 +1,13 @@
 import { useGameStore } from "../store";
-import { UPGRADE_VALUES, BASE_SPEED } from "../constants";
-import { processSegments } from "./collisionSystem";
+import { UPGRADE_VALUES, BASE_SPEED, END_RAMP_SPEED, END_RAMP_TIMEOUT, END_RAMP_STEP_DEPTH } from "../constants";
+import { processSegments, checkEndRampStep } from "./collisionSystem";
 import type { CrowdData } from "./crowdSystem";
 import { setCrowdCount } from "./crowdSystem";
 import type { GateSegment } from "../types";
 import { particlePool } from "../components/Particles";
 import { triggerShake } from "../components/GameCamera";
+import { levels } from "../levels/levels";
+import { addFloatingText } from "../ui/FloatingText";
 
 export function getLevelSpeed(): number {
     const state = useGameStore.getState();
@@ -22,6 +24,45 @@ export function getBossZ(): number {
 
 export function getEndRampZ(): number {
     return getBossZ() + 15;
+}
+
+let endRampTimer = 0;
+
+export function updateEndRamp(dt: number) {
+    const state = useGameStore.getState();
+    if (state.phase !== "endRamp") return;
+
+    endRampTimer += dt;
+    const newZ = state.crowdZ + END_RAMP_SPEED * dt;
+    useGameStore.setState({ crowdZ: newZ, time: state.time + dt });
+
+    const endRampZ = getEndRampZ();
+    const levelIndex = state.currentLevel % levels.length;
+    const levelDef = levels[levelIndex];
+    const multipliers = levelDef.endRampMultipliers;
+
+    const step = checkEndRampStep(newZ, endRampZ, multipliers);
+    const prevStep = state.endRampStep;
+
+    if (step > prevStep) {
+        const mult = multipliers[step];
+        useGameStore.getState().applyEndRampMultiplier(mult);
+        useGameStore.setState({ endRampStep: step });
+        particlePool.emit(0, (step + 1) * 0.5 + 1, endRampZ + step * END_RAMP_STEP_DEPTH, 20, true);
+        triggerShake(0.2);
+        addFloatingText(`x${mult}!`, "#ffd700");
+    }
+
+    // End condition: passed all steps or timeout
+    const lastStepZ = endRampZ + (multipliers.length - 1) * END_RAMP_STEP_DEPTH;
+    if (newZ > lastStepZ + END_RAMP_STEP_DEPTH * 2 || endRampTimer > END_RAMP_TIMEOUT) {
+        endRampTimer = 0;
+        useGameStore.getState().endLevel(true);
+    }
+}
+
+export function resetEndRampTimer() {
+    endRampTimer = 0;
 }
 
 export function updateLevelRunner(
@@ -58,6 +99,8 @@ export function updateLevelRunner(
         // Emit particles at gate position
         const good = newCount > prevCount;
         particlePool.emit(crowdX, 1.5, gate.z, good ? 25 : 15, good);
+        const label = `${effect.op}${effect.value}`;
+        addFloatingText(label, good ? "#4caf50" : "#f44336");
         if (good) {
             triggerShake(0.15);
         } else {
@@ -75,6 +118,7 @@ export function updateLevelRunner(
 
             particlePool.emit(crowdX, 1, obstacle.z, 12, false);
             triggerShake(0.25);
+            addFloatingText(`-${obstacle.loss}`, "#f44336");
         }
     }
 
@@ -86,6 +130,7 @@ export function updateLevelRunner(
             useGameStore.getState().markSegmentPassed(idx);
 
             particlePool.emit(0, 1.5, coin.z, 10, true);
+            addFloatingText(`+${coin.value}`, "#ffd700");
         }
     }
 

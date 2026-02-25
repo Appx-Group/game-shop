@@ -23,6 +23,9 @@ export const END_RAMP_STEP_HEIGHT = 0.5;
 export const END_RAMP_STEP_DEPTH = 3;
 export const BOSS_FIGHT_CHARGE_SPEED = 15;
 export const BOSS_DAMAGE_INTERVAL = 0.05;
+export const END_RAMP_SPEED = 5;
+export const END_RAMP_TIMEOUT = 4;
+export const COUNTDOWN_DURATION = 0.7;
 
 export const UPGRADE_COSTS: Record<string, number[]> = {
     startCount: [50, 150, 400, 1000, 2500],

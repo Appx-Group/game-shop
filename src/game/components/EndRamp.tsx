@@ -6,19 +6,21 @@ import { TRACK_WIDTH, END_RAMP_STEP_HEIGHT, END_RAMP_STEP_DEPTH } from "../const
 interface EndRampProps {
     z: number;
     multipliers: number[];
+    currentStep?: number;
 }
 
 const STEP_COLORS = ["#43a047", "#1e88e5", "#fb8c00", "#e53935"];
 const STEP_GLOW = ["#66bb6a", "#42a5f5", "#ffa726", "#ef5350"];
 
-export function EndRamp({ z, multipliers }: EndRampProps) {
+export function EndRamp({ z, multipliers, currentStep = -1 }: EndRampProps) {
     return (
         <group>
             {multipliers.map((mult, i) => {
                 const stepZ = z + i * END_RAMP_STEP_DEPTH;
                 const stepY = (i + 1) * END_RAMP_STEP_HEIGHT;
-                const color = STEP_COLORS[i % STEP_COLORS.length];
-                const glow = STEP_GLOW[i % STEP_GLOW.length];
+                const isActive = i <= currentStep;
+                const color = isActive ? "#ffffff" : STEP_COLORS[i % STEP_COLORS.length];
+                const glow = isActive ? "#ffeb3b" : STEP_GLOW[i % STEP_GLOW.length];
 
                 return (
                     <group key={i}>
@@ -29,9 +31,11 @@ export function EndRamp({ z, multipliers }: EndRampProps) {
                             />
                             <meshPhongMaterial
                                 color={color}
-                                shininess={50}
+                                shininess={isActive ? 100 : 50}
+                                emissive={isActive ? "#ffeb3b" : "#000000"}
+                                emissiveIntensity={isActive ? 0.3 : 0}
                                 transparent
-                                opacity={0.85}
+                                opacity={isActive ? 1 : 0.85}
                             />
                         </mesh>
                         {/* Glow strip on top face */}

@@ -11,7 +11,7 @@ const styles = {
         flexDirection: "column" as const,
         alignItems: "center",
         justifyContent: "center",
-        background: "radial-gradient(ellipse at center, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0.8) 100%)",
+        background: "radial-gradient(ellipse at center, rgba(0,0,0,0.15) 0%, rgba(0,0,0,0.55) 100%)",
         fontFamily: "'Roboto', sans-serif",
         zIndex: 20,
     },

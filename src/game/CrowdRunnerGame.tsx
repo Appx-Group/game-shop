@@ -16,6 +16,8 @@ import { MainMenu } from "./ui/MainMenu";
 import { Results } from "./ui/Results";
 import { UpgradeShop } from "./ui/UpgradeShop";
 import { BossHP } from "./ui/BossHP";
+import { FloatingText } from "./ui/FloatingText";
+import { Countdown } from "./ui/Countdown";
 import { useGameStore } from "./store";
 import { levels } from "./levels/levels";
 
@@ -25,6 +27,9 @@ function Scene() {
     const bossHP = useGameStore((s) => s.bossHP);
     const bossMaxHP = useGameStore((s) => s.bossMaxHP);
     const currentLevel = useGameStore((s) => s.currentLevel);
+    const endRampStep = useGameStore((s) => s.endRampStep);
+
+    const showLevel = phase === "playing" || phase === "boss" || phase === "countdown" || phase === "endRamp";
 
     const levelDef = levels[currentLevel % levels.length];
     const bossZ = levelSegments.length > 0
@@ -65,7 +70,7 @@ function Scene() {
             <Particles />
 
             {/* Level segments */}
-            {(phase === "playing" || phase === "boss") &&
+            {showLevel &&
                 levelSegments.map((seg, i) => {
                     switch (seg.type) {
                         case "gates":
@@ -101,15 +106,16 @@ function Scene() {
                 })}
 
             {/* Boss */}
-            {(phase === "playing" || phase === "boss") && (
+            {showLevel && (
                 <Boss z={bossZ} hp={bossHP} maxHP={bossMaxHP} />
             )}
 
             {/* End Ramp */}
-            {(phase === "playing" || phase === "boss") && levelDef && (
+            {showLevel && levelDef && (
                 <EndRamp
                     z={endRampZ}
                     multipliers={levelDef.endRampMultipliers}
+                    currentStep={endRampStep}
                 />
             )}
 
@@ -145,6 +151,7 @@ export function CrowdRunnerGame() {
     const containerRef = useRef<HTMLDivElement>(null);
     const isDragging = useRef(false);
     const lastTouchX = useRef(0);
+    const smoothedInput = useRef(0);
 
     const setLateralInput = useGameStore((s) => s.setLateralInput);
 
@@ -161,15 +168,20 @@ export function CrowdRunnerGame() {
             if (!isDragging.current) return;
             const dx = e.clientX - lastTouchX.current;
             lastTouchX.current = e.clientX;
+            // Dead zone
+            if (Math.abs(dx) < 2) return;
             const sensitivity = 0.015;
-            const input = Math.max(-1, Math.min(1, dx * sensitivity));
-            setLateralInput(input);
+            const rawInput = Math.max(-1, Math.min(1, dx * sensitivity));
+            // Smooth input
+            smoothedInput.current += (rawInput - smoothedInput.current) * 0.25;
+            setLateralInput(smoothedInput.current);
         },
         [setLateralInput]
     );
 
     const handlePointerUp = useCallback(() => {
         isDragging.current = false;
+        smoothedInput.current = 0;
         setLateralInput(0);
     }, [setLateralInput]);
 
@@ -232,6 +244,8 @@ export function CrowdRunnerGame() {
             {/* UI Overlays */}
             <HUD />
             <BossHP />
+            <FloatingText />
+            <Countdown />
             <MainMenu />
             <Results />
             <UpgradeShop />

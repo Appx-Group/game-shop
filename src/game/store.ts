@@ -20,6 +20,8 @@ interface GameState {
     gameOver: boolean;
     levelWon: boolean;
     endRampMultiplier: number;
+    endRampStep: number;
+    levelLength: number;
     time: number;
 
     setPhase: (phase: GamePhase) => void;
@@ -99,6 +101,8 @@ export const useGameStore = create<GameState>((set, get) => ({
     gameOver: false,
     levelWon: false,
     endRampMultiplier: 1,
+    endRampStep: -1,
+    levelLength: 100,
     time: 0,
 
     setPhase: (phase) => set({ phase }),
@@ -117,8 +121,10 @@ export const useGameStore = create<GameState>((set, get) => ({
             level.startCount +
             UPGRADE_VALUES.startCount[state.upgrades.startCount];
         const segments = level.segments.map((s) => ({ ...s, passed: false, collected: false }));
+        const maxSegZ = segments.length > 0 ? Math.max(...segments.map((s) => s.z)) : 80;
+        const levelLen = maxSegZ + 35; // segments + boss offset + ramp
         set({
-            phase: "playing",
+            phase: "countdown",
             crowdCount: Math.min(startCount, MAX_UNITS),
             crowdZ: 0,
             crowdX: 0,
@@ -131,6 +137,8 @@ export const useGameStore = create<GameState>((set, get) => ({
             gameOver: false,
             levelWon: false,
             endRampMultiplier: 1,
+            endRampStep: -1,
+            levelLength: levelLen,
             time: 0,
         });
     },

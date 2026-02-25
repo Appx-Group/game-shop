@@ -1,4 +1,4 @@
-import { GATE_WIDTH, GATE_GAP, TRACK_HALF_WIDTH } from "../constants";
+import { GATE_WIDTH, GATE_GAP, TRACK_HALF_WIDTH, END_RAMP_STEP_DEPTH } from "../constants";
 import type { Segment, GateSegment, ObstacleSegment, CoinSegment } from "../types";
 
 const GATE_TRIGGER_DEPTH = 1.5;
@@ -66,6 +66,22 @@ export function checkCoinCollision(
         crowdZ >= coin.z - COIN_TRIGGER_DEPTH &&
         crowdZ <= coin.z + COIN_TRIGGER_DEPTH
     );
+}
+
+export function checkEndRampStep(
+    crowdZ: number,
+    endRampZ: number,
+    multipliers: number[]
+): number {
+    // Return the index of the highest step the crowd has reached, or -1
+    let best = -1;
+    for (let i = 0; i < multipliers.length; i++) {
+        const stepZ = endRampZ + i * END_RAMP_STEP_DEPTH;
+        if (crowdZ >= stepZ - 1) {
+            best = i;
+        }
+    }
+    return best;
 }
 
 export function processSegments(

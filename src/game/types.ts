@@ -40,7 +40,7 @@ export interface LevelDef {
     endRampMultipliers: number[];
 }
 
-export type GamePhase = "menu" | "playing" | "boss" | "results" | "shop";
+export type GamePhase = "menu" | "countdown" | "playing" | "boss" | "endRamp" | "results" | "shop";
 
 export interface Upgrades {
     startCount: number;

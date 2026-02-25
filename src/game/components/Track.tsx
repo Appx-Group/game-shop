@@ -13,6 +13,73 @@ import { useGameStore } from "../store";
 const LANE_MARK_COLOR = "#4a6e4a";
 const GRASS_COLORS = ["#2d5a2d", "#2a5429", "#305e30", "#285225"];
 
+// Seeded random for consistent decoration placement
+function seededRandom(seed: number): number {
+    const x = Math.sin(seed * 127.1 + 311.7) * 43758.5453;
+    return x - Math.floor(x);
+}
+
+interface Decoration {
+    x: number;
+    z: number;
+    type: "tree" | "rock" | "bush";
+    scale: number;
+}
+
+function generateDecorations(segIndex: number): Decoration[] {
+    const decos: Decoration[] = [];
+    const count = 3 + Math.floor(seededRandom(segIndex * 7 + 1) * 3);
+    for (let i = 0; i < count; i++) {
+        const side = i % 2 === 0 ? -1 : 1;
+        const x = side * (TRACK_WIDTH / 2 + 1.5 + seededRandom(segIndex * 13 + i * 3) * 4);
+        const z = seededRandom(segIndex * 17 + i * 5) * TRACK_SEGMENT_LENGTH;
+        const typeRand = seededRandom(segIndex * 23 + i * 11);
+        const type = typeRand < 0.4 ? "tree" : typeRand < 0.7 ? "rock" : "bush";
+        const scale = 0.7 + seededRandom(segIndex * 31 + i * 7) * 0.6;
+        decos.push({ x, z, type, scale });
+    }
+    return decos;
+}
+
+function TreeDeco({ x, z, scale }: { x: number; z: number; scale: number }) {
+    return (
+        <group position={[x, 0, z]} scale={scale}>
+            {/* Trunk */}
+            <mesh position={[0, 0.8, 0]}>
+                <cylinderGeometry args={[0.15, 0.2, 1.6, 6]} />
+                <meshLambertMaterial color="#5d4037" />
+            </mesh>
+            {/* Foliage */}
+            <mesh position={[0, 2.2, 0]}>
+                <coneGeometry args={[0.9, 2, 6]} />
+                <meshLambertMaterial color="#2e7d32" />
+            </mesh>
+            <mesh position={[0, 2.8, 0]}>
+                <coneGeometry args={[0.65, 1.4, 6]} />
+                <meshLambertMaterial color="#388e3c" />
+            </mesh>
+        </group>
+    );
+}
+
+function RockDeco({ x, z, scale }: { x: number; z: number; scale: number }) {
+    return (
+        <mesh position={[x, 0.3 * scale, z]} scale={scale}>
+            <dodecahedronGeometry args={[0.5, 0]} />
+            <meshLambertMaterial color="#757575" />
+        </mesh>
+    );
+}
+
+function BushDeco({ x, z, scale }: { x: number; z: number; scale: number }) {
+    return (
+        <mesh position={[x, 0.3 * scale, z]} scale={[scale * 1.2, scale * 0.8, scale]}>
+            <sphereGeometry args={[0.5, 6, 5]} />
+            <meshLambertMaterial color="#33691e" />
+        </mesh>
+    );
+}
+
 export function Track() {
     const groupRef = useRef<THREE.Group>(null);
     const positionsRef = useRef<number[]>([]);
@@ -107,6 +174,14 @@ export function Track() {
                         <planeGeometry args={[10, TRACK_SEGMENT_LENGTH]} />
                         <meshLambertMaterial color="#1b3a1b" />
                     </mesh>
+
+                    {/* Decorations */}
+                    {generateDecorations(i).map((d, di) => {
+                        const dz = seg.z + d.z;
+                        if (d.type === "tree") return <TreeDeco key={`d${di}`} x={d.x} z={dz} scale={d.scale} />;
+                        if (d.type === "rock") return <RockDeco key={`d${di}`} x={d.x} z={dz} scale={d.scale} />;
+                        return <BushDeco key={`d${di}`} x={d.x} z={dz} scale={d.scale} />;
+                    })}
                 </group>
             ))}
         </group>
