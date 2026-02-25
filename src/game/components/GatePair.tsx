@@ -2,7 +2,7 @@
 
 import { useRef } from "react";
 import { useFrame } from "@react-three/fiber";
-import { Text } from "@react-three/drei";
+import { Html } from "@react-three/drei/web/Html";
 import * as THREE from "three";
 import { GATE_WIDTH, GATE_HEIGHT, GATE_GAP } from "../constants";
 import type { GateEffect } from "../types";
@@ -66,18 +66,17 @@ function SingleGate({
                 <meshPhongMaterial color={baseColor} transparent opacity={opacity} shininess={60} />
             </mesh>
             {/* Label */}
-            <Text
-                position={[0, 0, 0.3]}
-                fontSize={1.3}
-                color="white"
-                anchorX="center"
-                anchorY="middle"
-                outlineWidth={0.06}
-                outlineColor="#000000"
-                font={undefined}
-            >
-                {label}
-            </Text>
+            <Html position={[0, 0, 0.3]} center style={{ pointerEvents: "none" }}>
+                <div style={{
+                    fontSize: "36px",
+                    fontWeight: 900,
+                    color: "white",
+                    textShadow: "0 2px 6px rgba(0,0,0,0.8), 0 0 2px #000",
+                    whiteSpace: "nowrap",
+                    fontFamily: "sans-serif",
+                    userSelect: "none",
+                }}>{label}</div>
+            </Html>
             {/* Ground glow */}
             <mesh position={[0, -GATE_HEIGHT / 2 + 0.02, 0]} rotation={[-Math.PI / 2, 0, 0]}>
                 <planeGeometry args={[GATE_WIDTH, 1.5]} />

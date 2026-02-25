@@ -1,6 +1,6 @@
 "use client";
 
-import { Text } from "@react-three/drei";
+import { Html } from "@react-three/drei/web/Html";
 import { TRACK_WIDTH, END_RAMP_STEP_HEIGHT, END_RAMP_STEP_DEPTH } from "../constants";
 
 interface EndRampProps {
@@ -51,18 +51,17 @@ export function EndRamp({ z, multipliers, currentStep = -1 }: EndRampProps) {
                             />
                         </mesh>
                         {/* Label */}
-                        <Text
-                            position={[0, stepY + 0.9, stepZ]}
-                            fontSize={1.4}
-                            color="white"
-                            anchorX="center"
-                            anchorY="middle"
-                            outlineWidth={0.05}
-                            outlineColor="#000000"
-                            font={undefined}
-                        >
-                            {`x${mult}`}
-                        </Text>
+                        <Html position={[0, stepY + 0.9, stepZ]} center style={{ pointerEvents: "none" }}>
+                            <div style={{
+                                fontSize: "36px",
+                                fontWeight: 900,
+                                color: isActive ? "#ffeb3b" : "white",
+                                textShadow: "0 2px 6px rgba(0,0,0,0.8), 0 0 2px #000",
+                                whiteSpace: "nowrap",
+                                fontFamily: "sans-serif",
+                                userSelect: "none",
+                            }}>{`x${mult}`}</div>
+                        </Html>
                     </group>
                 );
             })}

@@ -2,7 +2,7 @@
 
 import { useRef, useMemo } from "react";
 import { useFrame } from "@react-three/fiber";
-import { Text } from "@react-three/drei";
+import { Html } from "@react-three/drei/web/Html";
 import * as THREE from "three";
 import { BOSS_SIZE } from "../constants";
 import { useGameStore } from "../store";
@@ -114,18 +114,17 @@ export function Boss({ z, hp, maxHP }: BossProps) {
             </mesh>
 
             {/* HP text */}
-            <Text
-                position={[0, S + 1.8, 0]}
-                fontSize={1.4}
-                color="#ff1744"
-                anchorX="center"
-                anchorY="middle"
-                outlineWidth={0.05}
-                outlineColor="#000000"
-                font={undefined}
-            >
-                {`HP: ${hp}`}
-            </Text>
+            <Html position={[0, S + 1.8, 0]} center style={{ pointerEvents: "none" }}>
+                <div style={{
+                    fontSize: "32px",
+                    fontWeight: 900,
+                    color: "#ff1744",
+                    textShadow: "0 2px 6px rgba(0,0,0,0.8), 0 0 2px #000",
+                    whiteSpace: "nowrap",
+                    fontFamily: "sans-serif",
+                    userSelect: "none",
+                }}>{`HP: ${hp}`}</div>
+            </Html>
 
             {/* HP bar bg */}
             <mesh position={[0, S + 0.6, S * 0.35]}>
