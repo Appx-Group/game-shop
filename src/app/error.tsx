@@ -1,8 +1,12 @@
 "use client";
 import { Error as ErrorComponent } from "@/components/layout";
 
-import type { ErrorPageProps } from "./types";
-
-export default function Error({ error, reset }: ErrorPageProps) {
+export default function Error({
+    error,
+    reset,
+}: {
+    error: Error & { digest?: string };
+    reset: () => void;
+}) {
     return <ErrorComponent error={error} reset={reset} />;
 }
