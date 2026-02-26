@@ -37,44 +37,71 @@ function ObstacleBlock({ x, width, z, passed }: {
 
     useFrame(() => {
         if (!meshRef.current || passed) return;
-        // Subtle menacing pulse
+        // Subtle pulse
         const scale = 1 + Math.sin(Date.now() * 0.005) * 0.02;
         meshRef.current.scale.y = scale;
     });
 
+    const coneCount = Math.max(1, Math.floor(width / 1.2));
+
     return (
         <group ref={meshRef} position={[x, 0, z]}>
-            {/* Main obstacle body */}
+            {/* Main barrier body - orange construction barrier */}
             <mesh position={[0, OBSTACLE_HEIGHT / 2, 0]}>
-                <boxGeometry args={[width, OBSTACLE_HEIGHT, 1.5]} />
+                <boxGeometry args={[width, OBSTACLE_HEIGHT, 1.2]} />
                 <meshPhongMaterial
-                    color="#c62828"
+                    color="#FF8C00"
                     transparent
                     opacity={opacity}
-                    shininess={30}
+                    shininess={20}
                 />
             </mesh>
-            {/* Danger stripes on top */}
-            <mesh position={[0, OBSTACLE_HEIGHT + 0.04, 0]}>
-                <boxGeometry args={[width, 0.08, 1.5]} />
+            {/* White stripe across barrier */}
+            <mesh position={[0, OBSTACLE_HEIGHT * 0.6, 0.61]}>
+                <boxGeometry args={[width - 0.1, OBSTACLE_HEIGHT * 0.2, 0.02]} />
                 <meshBasicMaterial
-                    color="#ffeb3b"
+                    color="#ffffff"
                     transparent
                     opacity={opacity}
                 />
             </mesh>
-            {/* Spikes on top */}
-            {Array.from({ length: Math.floor(width / 0.6) }, (_, i) => {
-                const sx = -width / 2 + 0.3 + i * 0.6;
+            <mesh position={[0, OBSTACLE_HEIGHT * 0.3, 0.61]}>
+                <boxGeometry args={[width - 0.1, OBSTACLE_HEIGHT * 0.2, 0.02]} />
+                <meshBasicMaterial
+                    color="#ffffff"
+                    transparent
+                    opacity={opacity}
+                />
+            </mesh>
+            {/* Traffic cones on top */}
+            {Array.from({ length: coneCount }, (_, i) => {
+                const cx = -width / 2 + 0.6 + i * (width / coneCount);
                 return (
-                    <mesh key={i} position={[sx, OBSTACLE_HEIGHT + 0.3, 0]}>
-                        <coneGeometry args={[0.12, 0.5, 4]} />
-                        <meshPhongMaterial
-                            color="#ff5722"
-                            transparent
-                            opacity={opacity}
-                        />
-                    </mesh>
+                    <group key={i} position={[cx, OBSTACLE_HEIGHT + 0.01, 0]}>
+                        {/* Cone base */}
+                        <mesh position={[0, 0.05, 0]}>
+                            <boxGeometry args={[0.3, 0.1, 0.3]} />
+                            <meshPhongMaterial color="#333333" transparent opacity={opacity} />
+                        </mesh>
+                        {/* Cone body */}
+                        <mesh position={[0, 0.3, 0]}>
+                            <coneGeometry args={[0.15, 0.5, 6]} />
+                            <meshPhongMaterial
+                                color="#FF6600"
+                                transparent
+                                opacity={opacity}
+                            />
+                        </mesh>
+                        {/* Cone white stripe */}
+                        <mesh position={[0, 0.25, 0]}>
+                            <coneGeometry args={[0.12, 0.12, 6]} />
+                            <meshBasicMaterial
+                                color="#ffffff"
+                                transparent
+                                opacity={opacity * 0.9}
+                            />
+                        </mesh>
+                    </group>
                 );
             })}
         </group>
