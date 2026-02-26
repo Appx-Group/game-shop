@@ -25,14 +25,14 @@ export function GameCamera() {
         const dt = Math.min(delta, 0.05);
 
         // Base camera target
-        const targetX = state.crowdX * 0.3;
+        const targetX = state.crowdX * 0.15;
         const targetZ = state.crowdZ + CAMERA_OFFSET_Z;
         const targetY = CAMERA_OFFSET_Y;
 
         // Smooth follow
-        camera.position.x += (targetX - camera.position.x + shakeOffset.current.x) * 0.05;
-        camera.position.y += (targetY - camera.position.y + shakeOffset.current.y) * 0.05;
-        camera.position.z += (targetZ - camera.position.z) * 0.05;
+        camera.position.x += (targetX - camera.position.x + shakeOffset.current.x) * 0.07;
+        camera.position.y += (targetY - camera.position.y + shakeOffset.current.y) * 0.07;
+        camera.position.z += (targetZ - camera.position.z) * 0.07;
 
         // Screen shake
         if (shakeState.intensity > 0.001) {
@@ -46,7 +46,7 @@ export function GameCamera() {
         }
 
         camera.lookAt(
-            state.crowdX * 0.2,
+            state.crowdX * 0.1,
             0,
             state.crowdZ + CAMERA_LOOK_AHEAD
         );

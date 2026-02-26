@@ -23,9 +23,9 @@ const tempScale = new THREE.Matrix4();
 const tempColor = new THREE.Color();
 
 const CROWD_COLORS = [
-    "#4fc3f7", "#81c784", "#fff176", "#ff8a65",
-    "#ce93d8", "#f48fb1", "#80deea", "#a5d6a7",
-    "#90caf9", "#ffab91", "#b39ddb", "#80cbc4",
+    "#29B6F6", "#66BB6A", "#FFEE58", "#FF7043",
+    "#AB47BC", "#EC407A", "#26C6DA", "#9CCC65",
+    "#42A5F5", "#FF8A65", "#7E57C2", "#26A69A",
 ];
 
 function mergeGeos(geometries: THREE.BufferGeometry[]): THREE.BufferGeometry {
@@ -113,7 +113,7 @@ export function Crowd() {
     const geometry = useMemo(() => createStickmanGeometry(), []);
 
     const material = useMemo(() => {
-        return new THREE.MeshPhongMaterial({ shininess: 30 });
+        return new THREE.MeshPhongMaterial({ shininess: 10, emissive: "#111111", emissiveIntensity: 0.15 });
     }, []);
 
     // Initialize instance colors
